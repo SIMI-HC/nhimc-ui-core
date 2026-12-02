@@ -104,7 +104,7 @@ Frame은 그대로 복사되고, AI는 **메뉴 JSON**과 **Page(Content)** 두 
 
 `bootstrap.md`의 “준비 절차”(9단계)를 순서대로 따릅니다: ① raw `bootstrap.md` 읽기 ② 원격 버전 확인(`git ls-remote` 최신 태그, 클론 아님) ③ 설치된 `nhimc-worktool` 검색 ④ 설치본이 있으면 버전과 필수 리소스(`registry/`, `scripts/`, `guide/`, `skills/`, `vendor/`, `VERSION`) 검증 — 리소스가 빠지면 클론으로 대체하지 않고 그 설치본을 후보에서 제외 ⑤ (웹 채팅이면 묻지 않고 바로 `WEB_BOOTSTRAP`) 미등록이거나 불완전하면 공식 등록 가능 여부를 확인하고 **클론을 고려하기 전에 먼저** 사용자에게 등록 여부를 묻기(사용자 컴퓨터의 CLI 환경만) ⑥ 승인 시 공식 경로로 설치·업데이트(Claude Code: `claude plugin marketplace add/update` + `claude plugin install/update`; 클론으로 대신하지 않음) ⑦ 새 설치 경로를 `<루트>`로 재확정하고 리소스 재검증 — 여전히 불완전하면 “설치 패키지가 불완전하다”고 보고하고 `WEB_BOOTSTRAP`으로 폴백(작업 폴더 클론 없음) ⑧ 처음 준비했거나 버전이 갱신됐으면 `<루트>/guide/nhimc-design-guide.html`(스킬 전용 설치는 `<루트>/resources/guide/`)로 Design Guide를 반드시 표출 ⑨ 최신 확인 결과·스킬/플러그인 상태·Design Guide 상태를 보고합니다.
 
-**정상 절차에서는 `git clone`/`git pull`을 실행하지 않습니다.** 웹 채팅은 사용자가 등록한 스킬로만 빌드하고 클론하지 않습니다(`bootstrap.md`의 “웹 채팅: 등록한 스킬로 빌드” 참고).
+**정상 절차에서는 `git clone`/`git pull`을 실행하지 않습니다.** 웹 채팅은 스킬이 없으면 샌드박스 임시 폴더에 태그 하나만 `git fetch`로 받고(클론 아님) 사용자 폴더에 클론하지 않습니다(`bootstrap.md`의 “웹 채팅: 스킬로 빌드” 참고).
 
 ## BLOG Frame 스크롤 소유자 (`blog`)
 
@@ -125,9 +125,9 @@ Frame은 그대로 복사되고, AI는 **메뉴 JSON**과 **Page(Content)** 두 
 - 준비가 끝나면 `guide/nhimc-design-guide.html`을 열어 줍니다. 못 열면 `디자인 가이드: <전체 주소 .html까지, 한 줄, 코드 블록 없이>` 형식의 클릭 링크로 전달합니다(주소는 `bootstrap.md` 참고). 절차는 `bootstrap.md`의 “준비 완료 후: Design Guide 열기”를 따릅니다.
 - 요청에 `frame:` / `theme:` / `requirements:` 줄이 있으면 각각 `<html data-frame>` / `<html data-theme-color>` / 화면 요구사항으로 반영합니다. `(미선택 - AI 추천)`이면 업무에 맞춰 고릅니다. 단 AI 추천은 `left`/`left-blank`를 고르지 않고 `top-left`(=DEFAULT Frame)·`top` 중에서 고르며(애매하면 `top-left`), 소식·콘텐츠형 화면이면 `blog`도 가능합니다. `left-dual`(아이콘 레일+하위 메뉴 패널을 둔 2단계 메뉴용 LEFT)도 후보지만 가장 후순위입니다 — 메뉴가 2단계이고 하위 화면이 많아 `top-left`·`top`으로 담기 어려울 때만 고릅니다. 이 규칙은 `rules/layout.md`의 자동 선택 순서(마지막 폴백 LEFT, blog 제외)보다 우선합니다(vendor 파일은 그대로 두므로 여기서 덮어씁니다), `presentation`/`presentation-vertical`은 PPT·발표·슬라이드용일 때만 고릅니다. `frame:` 줄이 없을 때도 같고(`left`로 고정하지 않음), `theme:` 줄이 없으면 `nhimc-default`를 씁니다.
 
-## 웹 채팅: 등록한 스킬로 빌드 (유료 플랜, 등록 필수)
+## 웹 채팅: 스킬로 빌드 (유료 플랜)
 
-웹 채팅은 코드 실행(샌드박스)이 되는 유료 플랜에서, 이 스킬을 등록한 뒤에만 화면을 만듭니다. Claude 웹은 설정 → Skills에, ChatGPT는 프로젝트 파일(또는 맞춤 GPT 지식 파일)에 스킬 zip(https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip)을 등록합니다. 빌드 도구는 등록된 스킬의 `resources/`이고, `scripts/build_verified_artifact.py`(Chromium이 없으면 `scripts/build_single_html.py`, 검증 못 했다고 알림)로 단일 `index.html`을 만들어 다운로드 파일로 첨부합니다. 이 파일은 외부 주소를 부르지 않아 인터넷 없는 내부망에서도 열립니다. 등록 전이거나 옛 버전이면 화면을 만들지 않고 등록 방법을 안내합니다(zip을 직접 받거나 첨부받아 우회하지 않음). 손으로 쓴 HTML이나 외부 `<script src>`(옛 Web Runtime)로 화면을 만들지 않습니다. 코드 실행이 없으면(무료 플랜 등) `UNSUPPORTED`입니다. 절차는 `bootstrap.md`의 “웹 채팅: 등록한 스킬로 빌드”을 따릅니다.
+웹 채팅은 코드 실행(샌드박스)이 되는 유료 플랜에서 화면을 만듭니다. 빌드 도구는 ① 등록된 이 스킬(Claude 스킬, ChatGPT 프로젝트 파일의 zip) ② 샌드박스가 받은 릴리스 zip(`releases/download/v<버전>/nhimc-worktool.zip`) ③ 다운로드가 막히면 샌드박스 임시 폴더에서 `git fetch --depth 1 … tag v<버전>` 뒤 `git archive FETCH_HEAD skills/nhimc-worktool | tar -x`(클론 아님, 프롬프트의 “git clone 금지”와 충돌하지 않음) 순으로 처음 되는 것을 씁니다. `scripts/build_verified_artifact.py`(Chromium이 없으면 `scripts/build_single_html.py`, 검증 못 했다고 알림)로 단일 `index.html`을 만들어 다운로드 파일로 첨부합니다. 이 파일은 외부 주소를 부르지 않아 인터넷 없는 내부망에서도 열립니다. 받았다면 준비 단계에서 바로 스킬 저장 카드를 띄워 사용자가 “저장” 한 번으로 등록하게 합니다(저장 기능이 없으면 zip을 첨부하고 등록 방법을 안내, https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip). 손으로 쓴 HTML이나 외부 `<script src>`(옛 Web Runtime)로 화면을 만들지 않습니다. 코드 실행이 없으면(무료 플랜 등) `UNSUPPORTED`입니다. 절차는 `bootstrap.md`의 “웹 채팅: 스킬로 빌드”을 따릅니다.
 
 ## Self-check (완료 전 5개 계약)
 

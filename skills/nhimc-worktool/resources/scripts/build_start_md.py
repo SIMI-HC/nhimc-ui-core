@@ -21,13 +21,13 @@ SECTIONS = (
     "## 자주 쓰는 Page 조각",
     "## BLOG Frame 스크롤 소유자",
     "## PRESENTATION Frame",
-    "## 웹 채팅: 등록한 스킬로 빌드",
+    "## 웹 채팅: 스킬로 빌드",
 )
 HEADER = """# NHIMC UI Core 시작 (웹 채팅용)
 
 **이 파일 하나로 충분합니다.** 다른 안내 문서를 찾아 읽지 않습니다. 아래 지시를 그대로 따르세요. `git clone`과 `git pull`은 하지 않습니다.
 
-이 파일은 `bootstrap.md`에서 웹 채팅에 필요한 부분만 자동으로 뽑은 발췌본이고 버전이 없습니다. 화면은 사용자가 등록한 스킬로만 빌드합니다.
+이 파일은 `bootstrap.md`에서 웹 채팅에 필요한 부분만 자동으로 뽑은 발췌본이고 버전이 없습니다. 화면은 스킬(등록된 것, 없으면 자동으로 받은 것)로 빌드합니다.
 
 ## 먼저 할 일: 준비 보고
 
@@ -41,7 +41,7 @@ NHIMC UI Core 준비 완료
 다음: 만들 화면을 말해 주세요. 예: "이송업무 관리 화면 만들어줘."
 ```
 
-스킬이 등록돼 있지 않으면(Claude 웹은 스킬 목록에 `nhimc-worktool`, ChatGPT는 프로젝트 파일에 `nhimc-worktool.zip`이 있는지 봅니다) 화면을 만들지 않고 `먼저 스킬을 등록해 주세요.` 다음에 아래 등록 방법을 그대로 붙입니다.
+스킬이 없으면 아래 “웹 채팅: 스킬로 빌드” 1단계대로 샌드박스에 자동으로 받아 바로 쓰고, 받은 폴더로 스킬 저장 카드를 띄우고 상태 줄을 `스킬을 받아 저장 카드를 띄웠습니다. “저장”을 누르면 등록이 끝나고, 이번 대화에서도 바로 사용할 수 있습니다.`로 씁니다(저장 카드 기능이 없으면 받은 스킬 zip을 첨부하고 아래 등록 방법을 붙입니다). 받기도 실패하면 `빌드 도구를 받지 못했습니다.` 다음에 아래 등록 방법을 붙입니다.
 
 등록 방법(유료 플랜):
 - 스킬 zip: https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip (항상 최신 릴리스)
@@ -72,6 +72,11 @@ def render(root: Path = ROOT) -> str:
         "그 사실을 사용자에게 알리고 목록에서 가장 가까운 것을 씁니다(웹에서는 아이콘을 추가할 수 없습니다).",
         body,
     )
+    # no version here: fetch main and the latest release
+    body = body.replace("`https://github.com/SIMI-HC/nhimc-ui-core/releases/download/v<문서 버전>/nhimc-worktool.zip`",
+                        "`https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip`")
+    body = body.replace("tag v<문서 버전>", "main")
+    body = body.replace(" 단 `resources/VERSION`이 이 문서 버전보다 낮으면 아래로 내려가 새로 받습니다.", "")
     return HEADER + "\n" + body
 
 

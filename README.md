@@ -6,11 +6,11 @@ NHIMC UI Core는 국민건강보험 일산병원 업무 화면을 정본 Frame, 
 
 | 항목 | 값 | 확인 위치 |
 | --- | --- | --- |
-| 프로젝트(NHIMC UI Core) | `2.6.2` | `VERSION`, `registry/project.json` |
+| 프로젝트(NHIMC UI Core) | `2.6.3` | `VERSION`, `registry/project.json` |
 | Frame | `1.4.0` (left, left-blank), `1.5.0` (top, top-left), `1.1.0` (left-dual), `1.2.1` (presentation, presentation-vertical), `1.9.0` (blog) | `registry/frames.json` |
 | 플러그인 · 스킬 이름 | `nhimc-worktool` | `plugin.json`, `skills/nhimc-worktool/SKILL.md` |
 | 벤더 스냅샷 | 커밋 `08c45402eece` | `vendor/nhimc-design/upstream.json` |
-| 웹 채팅 | 스킬 등록 후 빌드(유료 플랜, 코드 실행 필요) | [스킬 zip](https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip) |
+| 웹 채팅 | 스킬로 빌드(없으면 자동으로 받음, 유료 플랜) | [스킬 zip](https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip) |
 | 완료 파일 매니페스트 | `schemaVersion 4` | `index.html`의 `nhimc-completion-manifest` |
 
 - 버전은 Semantic Versioning을 따릅니다. PATCH는 계약을 깨지 않는 수정, MINOR는 하위호환 기능(Frame·Theme·Component·플랫폼 추가), MAJOR는 Frame·Component·Token·Branding·Bootstrap 계약의 Breaking Change입니다.
@@ -30,7 +30,7 @@ https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/main/bootstrap.md
 AI 서비스가 위 주소의 옛 복사본을 주면(준비 보고에 낮은 버전, Web Runtime·미리보기 이야기가 나옴) 버전이 고정된 아래 주소를 쓰세요. 새 버전이 나오면 주소 자체가 바뀌므로 옛 복사본에 갇히지 않습니다. 이 주소의 버전은 릴리스마다 `scripts/bump_version.py`가 최신으로 바꿉니다.
 
 ```text
-https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/v2.6.2/bootstrap.md
+https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/v2.6.3/bootstrap.md
 이 파일을 읽고 NHIMC UI Core를 준비해줘. (git clone 금지)
 ```
 
@@ -52,13 +52,15 @@ Frame은 고정이고 메뉴와 Page는 AI가 업무 요구에 맞춰 정합니�
 
 ### 웹 AI(유료 플랜)에서 쓰는 방법
 
-웹 채팅은 **코드 실행(샌드박스)이 되는 유료 플랜에서, 스킬을 등록한 뒤** 씁니다. 등록 전에는 AI가 화면을 만들지 않고 등록 방법을 안내합니다.
+웹 채팅은 코드 실행(샌드박스)이 되는 유료 플랜에서, 스킬을 등록해 두고 씁니다.
 
-1. 스킬 zip을 받습니다: [https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip](https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip) (항상 최신 릴리스)
+1. 스킬 zip을 받습니다: https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip (항상 최신 릴리스)
 2. 등록합니다.
    - Claude 웹: 설정 → Capabilities(기능) → Skills에서 zip을 업로드합니다. 팀이면 조직 관리자가 팀 스킬로 올립니다. 새 버전이 나오면 지우고 다시 올립니다.
    - ChatGPT: 프로젝트를 만들어 프로젝트 파일에 zip을 올리고 그 프로젝트 안에서 대화합니다(여러 사람이 쓰면 맞춤 GPT의 지식 파일).
 3. 위 프롬프트로 준비한 뒤 화면을 요청합니다. AI가 샌드박스에서 스킬의 빌더를 실행해 CSS·스크립트·폰트·아이콘이 모두 든 단일 `index.html`을 다운로드 파일로 줍니다. 외부 주소를 부르지 않으므로 인터넷이 없는 내부망에서도 열립니다.
+
+등록하지 않았어도 받을 수 있는 환경이면 AI가 준비 단계에서 샌드박스 임시 폴더에 그 버전을 자동으로 받아 **스킬 저장 카드**를 띄웁니다. “저장”을 한 번 누르면 등록이 끝나고, 이번 대화에서도 바로 화면을 만들어 줍니다(Claude 웹에 저장 카드 기능이 없으면 zip을 첨부해 줍니다. 받는 방법은 릴리스 zip, 막히면 `git fetch`로 태그 하나만 받기. 클론이 아니며 사용자 PC·작업 폴더에는 아무것도 받지 않습니다). ChatGPT는 샌드박스에 인터넷이 없는 경우가 많아 등록(또는 대화에 zip 첨부)이 필요합니다.
 
 코드 실행이 없는 무료 플랜은 지원하지 않습니다. 예전 방식인 Web Runtime(`dist/nhimc-web.js`를 `<script src>`로 부르는 미리보기)은 인터넷이 막힌 내부망에서 열리지 않아 더 이상 안내하지 않습니다. 이미 그 방식으로 만든 화면을 위해 파일만 유지하며 `python scripts/build_web_runtime.py`로 생성합니다. 스킬 zip은 릴리스마다 `python scripts/release_tag.py`가 만들어 GitHub Release에 올립니다.
 
@@ -78,8 +80,8 @@ AI가 Frame을 복제하거나 CSS를 새로 그리지 않습니다. Core가 고
 ## 환경 상태
 
 - `READY`: 빌더를 실제 호출하고 검증된 파일 다운로드까지 시험한 상태입니다.
-- `WEB_BOOTSTRAP`: 웹 채팅에서 사용자가 등록한 스킬(Claude 스킬, ChatGPT 프로젝트 파일)로 샌드박스에서 오프라인 `index.html`을 빌드하는 상태입니다(브라우저 검증은 없을 수 있음).
-- `UNSUPPORTED`: 코드 실행이 없거나(무료 플랜 등) 스킬이 등록되지 않아 화면을 만들 수 없는 상태입니다. 등록 전이면 등록 방법을 안내합니다.
+- `WEB_BOOTSTRAP`: 웹 채팅의 샌드박스에서 스킬(등록된 것 또는 자동으로 받은 것)로 오프라인 `index.html`을 빌드하는 상태입니다(브라우저 검증은 없을 수 있음).
+- `UNSUPPORTED`: 코드 실행이 없거나(무료 플랜 등) 빌드 도구를 받을 수 없어 화면을 만들 수 없는 상태입니다.
 
 ChatGPT Web은 저장소 URL을 읽었다는 이유만으로 `READY`가 아닙니다. callable Builder Bridge가 연결되고 실제 다운로드 시험까지 통과해야 `READY`입니다. 그렇지 않으면 `WEB_BOOTSTRAP / context-only`라고 알리고, 저작용 원본을 완성 파일로 첨부하면 안 됩니다.
 
@@ -117,7 +119,7 @@ python scripts/verify_all.py --quick
 python scripts/verify_all.py
 python scripts/release_tag.py
 python scripts/verify_release.py
-python scripts/build_release.py release/nhimc-ui-core-2.6.2.zip
+python scripts/build_release.py release/nhimc-ui-core-2.6.3.zip
 ```
 
 첫 명령은 빌드, 정확한 브라우저 검증, 영수증 대조, `index.html` 전달을 한 번에 수행합니다. `scripts/build_single_html.py`는 내부 합성기이며 사용자의 기본 흐름이 아닙니다.
