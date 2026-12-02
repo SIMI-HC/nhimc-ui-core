@@ -16,8 +16,8 @@
         <p>AI가 <code>platform</code>, <code>projectVersion</code>, <code>defaultFrame</code>, <code>defaultTheme</code>, <code>installationMode</code>와 상태를 보고하고 이 Design Guide를 열어 줍니다. 열 수 없는 환경이면 파일이 다운로드됩니다.</p>
         <ul class="guide-list">
           <li><strong>READY</strong> — 이 환경에서 빌더를 실제로 호출해 검증된 <code>index.html</code>을 전달할 수 있습니다.</li>
-          <li><strong>WEB_BOOTSTRAP</strong> — 설치 없이 웹 채팅의 코드 실행(샌드박스)에서 저장소 zip이나 스킬로 빌드한 오프라인 <code>index.html</code>을 줍니다(인터넷 없는 내부망에서도 열림, 브라우저 검증은 없을 수 있음). 코드 실행이 없는 무료 플랜은 지원하지 않습니다.</li>
-          <li><strong>UNSUPPORTED</strong> — 저장소 또는 Skill을 읽을 수 없습니다.</li>
+          <li><strong>WEB_BOOTSTRAP</strong> — 웹 채팅(유료 플랜)에서 <a href="https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip">스킬 zip</a>을 Claude 스킬(설정 → Skills) 또는 ChatGPT 프로젝트 파일로 등록한 뒤, 샌드박스에서 빌드한 오프라인 <code>index.html</code>을 줍니다(인터넷 없는 내부망에서도 열림). 등록 전에는 등록 방법을 안내합니다.</li>
+          <li><strong>UNSUPPORTED</strong> — 코드 실행이 없거나(무료 플랜 등) 스킬이 등록되지 않아 화면을 만들 수 없습니다.</li>
         </ul>
       </li>
       <li>
@@ -46,9 +46,9 @@
           <tr><th scope="row">Claude Code</th><td>저장소 체크아웃 또는 <code>.claude-plugin</code> 플러그인 + 공통 Skill</td><td>빌더 실행 → 검증된 오프라인 <code>index.html</code></td></tr>
           <tr><th scope="row">Codex</th><td>저장소 체크아웃 또는 <code>.codex-plugin</code> 호환 플러그인 + 공통 Skill</td><td>빌더 실행 → 검증된 오프라인 <code>index.html</code></td></tr>
           <tr><th scope="row">Gemini CLI</th><td><code>gemini-extension.json</code> + <code>GEMINI.md</code>로 공통 Skill 로드</td><td>빌더 실행 → 검증된 오프라인 <code>index.html</code></td></tr>
-          <tr><th scope="row">ChatGPT Web</th><td><code>bootstrap.md</code>를 읽는 Web Bootstrap</td><td>샌드박스에서 저장소 zip으로 빌드한 오프라인 파일(유료 플랜, 코드 실행 필요)</td></tr>
-          <tr><th scope="row">Claude Web</th><td>공통 Skill 업로드 또는 Web Bootstrap</td><td>샌드박스에서 저장소 zip으로 빌드한 오프라인 파일(유료 플랜, 코드 실행 필요)</td></tr>
-          <tr><th scope="row">Gemini Web</th><td>Web Bootstrap (영구 등록 경로 없음)</td><td>샌드박스에서 저장소 zip으로 빌드한 오프라인 파일(유료 플랜, 코드 실행 필요)</td></tr>
+          <tr><th scope="row">ChatGPT Web</th><td><code>bootstrap.md</code>를 읽는 Web Bootstrap</td><td>스킬 등록 후 샌드박스에서 빌드한 오프라인 파일(유료 플랜)</td></tr>
+          <tr><th scope="row">Claude Web</th><td>공통 Skill 업로드 또는 Web Bootstrap</td><td>스킬 등록 후 샌드박스에서 빌드한 오프라인 파일(유료 플랜)</td></tr>
+          <tr><th scope="row">Gemini Web</th><td>Web Bootstrap (영구 등록 경로 없음)</td><td>스킬 등록 후 샌드박스에서 빌드한 오프라인 파일(유료 플랜)</td></tr>
         </tbody>
       </table>
     </div>

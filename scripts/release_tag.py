@@ -9,13 +9,16 @@ done: `python scripts/release_tag.py`.
 from __future__ import annotations
 
 import argparse
+import io
 from pathlib import Path
 import ssl
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
+import zipfile
 
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -105,6 +108,58 @@ def refresh_cdn(root: Path, version: str, *, attempts: int = 8, wait: float = 15
     return problems
 
 
+SKILL_ASSET = "nhimc-worktool.zip"
+SKILL_ZIP_URL = f"https://github.com/{REPO}/releases/latest/download/{SKILL_ASSET}"
+_SKILL_PREFIX = "skills/nhimc-worktool/"
+
+
+def build_skill_zip(root: Path, tag: str, output: Path) -> Path:
+    """The skill folder of the tag as nhimc-worktool/… (what Claude Skills and a ChatGPT project expect). git archive applies
+    .gitattributes, so the files carry the repository's line endings; fixed timestamps keep the zip reproducible."""
+    archive = subprocess.run(
+        ["git", "archive", "--format=zip", tag, _SKILL_PREFIX.rstrip("/")], cwd=root, capture_output=True, check=True
+    ).stdout
+    source = zipfile.ZipFile(io.BytesIO(archive))
+    with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as target:
+        for name in sorted(source.namelist()):
+            if name.endswith("/"):
+                continue
+            info = zipfile.ZipInfo("nhimc-worktool/" + name[len(_SKILL_PREFIX):], date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            target.writestr(info, source.read(name))
+    return output
+
+
+def publish_skill_zip(root: Path, tag: str, *, run=subprocess.run) -> str:
+    """Attach the skill zip to the GitHub release of the tag (created if missing, marked latest) under one fixed asset name,
+    so SKILL_ZIP_URL always downloads the newest skill. Web chat users register this zip as a skill / project file."""
+    with tempfile.TemporaryDirectory() as folder:
+        path = build_skill_zip(root, tag, Path(folder) / SKILL_ASSET)
+        exists = run(["gh", "release", "view", tag, "--repo", REPO], cwd=root, capture_output=True, text=True).returncode == 0
+        if exists:
+            command = ["gh", "release", "upload", tag, str(path), "--clobber", "--repo", REPO]
+        else:
+            notes = (f"NHIMC UI Core {tag[1:]}. 웹 채팅 사용자는 `{SKILL_ASSET}`을 Claude 스킬(설정 → Skills) 또는 "
+                     "ChatGPT 프로젝트 파일로 등록합니다. 변경 내용은 CHANGELOG.md를 보세요.")
+            command = ["gh", "release", "create", tag, str(path), "--repo", REPO, "--title", tag, "--notes", notes, "--latest"]
+        done = run(command, cwd=root, capture_output=True, text=True)
+        if done.returncode:
+            raise ValueError(f"publishing {SKILL_ASSET} failed: {(done.stderr or done.stdout).strip()}")
+    return SKILL_ZIP_URL
+
+
+def latest_skill_version(attempts: int = 6, wait: float = 10.0) -> str | None:
+    """resources/VERSION inside the zip that SKILL_ZIP_URL serves (None if it cannot be read)."""
+    for _ in range(attempts):
+        try:
+            with zipfile.ZipFile(io.BytesIO(_get(SKILL_ZIP_URL, 120))) as downloaded:
+                return downloaded.read("nhimc-worktool/resources/VERSION").decode("utf-8").strip()
+        except (OSError, KeyError, zipfile.BadZipFile):
+            time.sleep(wait)
+    return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Create and push the git tag matching VERSION")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -122,6 +177,12 @@ def main() -> int:
         print(f"WARNING: jsDelivr {what}: {url} (check or purge it again later)")
     if not problems:
         print("jsDelivr serves the current runtime and documents")
+    print(f"skill zip: {publish_skill_zip(root, tag)}")
+    served = latest_skill_version()
+    if served != version:
+        print(f"WARNING: {SKILL_ZIP_URL} serves {served or 'nothing readable'}, not {version} (check the GitHub release)")
+        return 1
+    print(f"skill zip serves {version}")
     return 0
 
 

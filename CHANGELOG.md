@@ -1,5 +1,12 @@
 # 변경 이력
 
+## [2.6.1] - 2026-12-02
+
+- **웹 채팅은 스킬을 등록한 뒤에만 화면을 만듭니다.** 등록 전에는 화면을 만들지 않고 `먼저 스킬을 등록해 주세요.`와 등록 방법을 안내합니다. Claude 웹은 설정 → Skills에, ChatGPT는 프로젝트 파일(또는 맞춤 GPT 지식 파일)에 스킬 zip을 등록합니다. AI가 zip을 직접 받거나 대화에 첨부받아 우회하던 경로(2.6.0)는 뺐습니다. 등록한 스킬의 `resources/VERSION`이 문서 버전보다 낮으면 다시 등록하라고 안내합니다.
+- **스킬 zip을 GitHub Release로 배포합니다.** `release_tag.py`가 릴리스마다 태그의 `skills/nhimc-worktool`을 `nhimc-worktool/…` 구조의 zip으로 만들어 그 버전의 GitHub Release(최신으로 표시)에 `nhimc-worktool.zip`으로 올리고, https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip 이 그 버전을 주는지 확인합니다(아니면 실패). 이 주소는 항상 최신 릴리스를 가리킵니다.
+- README, `bootstrap.md`, `SKILL.md`, 웹 채팅용 `NHIMC.md`, Design Guide에 등록 방법과 zip 주소를 넣었습니다.
+- `data-nhimc-component`를 어디에 붙이는지 문서에 없어 웹 AI가 추정하던 것을 적었습니다: 화면 모양에 영향 없는 표시용이라 빼도 되고, 붙이면 조각에 붙은 위치 그대로 등록된 이름만 씁니다(등록되지 않은 이름은 빌더가 거부).
+
 ## [2.6.0] - 2026-12-02
 
 - **웹 채팅도 오프라인 `index.html`을 만듭니다. 내부망에서 열립니다.** 지금까지 웹 채팅은 Web Runtime(`cdn.jsdelivr.net/.../nhimc-web.js`)을 `<script src>`로 부르는 미리보기 HTML을 만들었는데, 인터넷이 막힌 병원 내부망에서는 이 스크립트와 폰트를 받지 못해 화면이 열리지 않았습니다. 이제 웹 채팅은 코드 실행(샌드박스)에서 저장소의 빌더를 실행해 CSS·스크립트·폰트·아이콘이 모두 든 단일 `index.html`을 다운로드 파일로 줍니다(외부 요청 없음). 빌드 도구는 ① 등록된 스킬의 `resources/`(인터넷 불필요) ② 샌드박스에 인터넷이 되면 릴리스 zip `archive/refs/tags/v<버전>.zip` ③ 사용자가 첨부한 스킬 zip 순으로 씁니다. 웹 샌드박스에 Chromium이 없으면 `build_single_html.py`로 만들고 브라우저 검증을 못 했다고 알립니다.

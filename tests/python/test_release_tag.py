@@ -129,5 +129,52 @@ class RefreshCdnTests(unittest.TestCase):
         self.assertEqual(["unreachable"] * 4, [reason for _, reason in self._run(fetch)])
 
 
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class SkillZipTests(unittest.TestCase):
+    def test_skill_zip_is_the_skill_folder_of_the_tag_with_lf_line_endings(self):
+        import zipfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = release_tag.build_skill_zip(ROOT, "v2.6.0", Path(folder) / "skill.zip")
+            with zipfile.ZipFile(path) as built:
+                names = built.namelist()
+                self.assertEqual({"nhimc-worktool"}, {name.split("/")[0] for name in names})
+                self.assertIn("nhimc-worktool/SKILL.md", names)
+                self.assertEqual("2.6.0", built.read("nhimc-worktool/resources/VERSION").decode().strip())
+                self.assertNotIn(b"\r\n", built.read("nhimc-worktool/SKILL.md"))
+                for folder_name in ("registry", "scripts", "guide", "vendor", "src"):
+                    self.assertTrue(any(name.startswith(f"nhimc-worktool/resources/{folder_name}/") for name in names), folder_name)
+
+    def _publish(self, release_exists: bool) -> list[list[str]]:
+        calls = []
+
+        def run(command, **_):
+            calls.append(command)
+            code = 0 if (command[:3] != ["gh", "release", "view"] or release_exists) else 1
+            return subprocess.CompletedProcess(command, code, "", "")
+
+        with mock.patch.object(release_tag, "build_skill_zip", lambda root, tag, output: output):
+            self.assertEqual(release_tag.SKILL_ZIP_URL, release_tag.publish_skill_zip(ROOT, "v9.9.9", run=run))
+        return calls
+
+    def test_a_new_release_is_created_as_latest_with_the_fixed_asset_name(self):
+        create = self._publish(release_exists=False)[-1]
+        self.assertEqual(["gh", "release", "create", "v9.9.9"], create[:4])
+        self.assertTrue(create[4].endswith("nhimc-worktool.zip"))
+        self.assertIn("--latest", create)
+
+    def test_an_existing_release_gets_the_asset_replaced(self):
+        upload = self._publish(release_exists=True)[-1]
+        self.assertEqual(["gh", "release", "upload", "v9.9.9"], upload[:4])
+        self.assertIn("--clobber", upload)
+
+    def test_the_download_url_always_points_at_the_latest_release(self):
+        self.assertEqual(
+            "https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip", release_tag.SKILL_ZIP_URL
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

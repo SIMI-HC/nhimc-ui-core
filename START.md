@@ -1,20 +1,27 @@
 # NHIMC UI Core 시작 (웹 채팅용)
 
-**이 파일 하나로 충분합니다.** 다른 안내 문서를 찾아 읽지 않습니다. 아래 지시를 그대로 따르세요. `git clone`과 `git pull`은 하지 않습니다(화면을 만들 때 아래 절차대로 빌드용 zip을 내려받거나 첨부받는 것은 클론이 아닙니다).
+**이 파일 하나로 충분합니다.** 다른 안내 문서를 찾아 읽지 않습니다. 아래 지시를 그대로 따르세요. `git clone`과 `git pull`은 하지 않습니다.
 
-이 파일은 `bootstrap.md`에서 웹 채팅에 필요한 부분만 자동으로 뽑은 발췌본이고 버전이 없습니다. 빌드 도구는 항상 최신 `main`의 zip을 씁니다.
+이 파일은 `bootstrap.md`에서 웹 채팅에 필요한 부분만 자동으로 뽑은 발췌본이고 버전이 없습니다. 화면은 사용자가 등록한 스킬로만 빌드합니다.
 
 ## 먼저 할 일: 준비 보고
 
-사용자가 "NHIMC UI Core를 준비해줘"라고만 했다면 아래 형식으로 **5줄 이내로 짧게** 보고합니다. 점검 과정(어디서 읽었는지, 호출 한도, 인코딩 등)이나 내부 항목(`defaultFrame` 등)은 사용자가 묻기 전에는 쓰지 않습니다. 설치·등록 여부는 묻지 않습니다. 디자인 가이드 링크는 아래 주소 그대로 일반 텍스트로 씁니다.
+사용자가 "NHIMC UI Core를 준비해줘"라고만 했다면 아래 형식으로 **5줄 이내로 짧게** 보고합니다. 점검 과정(어디서 읽었는지, 호출 한도, 인코딩 등)이나 내부 항목(`defaultFrame` 등)은 사용자가 묻기 전에는 쓰지 않습니다. 디자인 가이드 링크는 아래 주소 그대로 일반 텍스트로 씁니다.
 
 ```text
 NHIMC UI Core 준비 완료
-환경: <ChatGPT 웹 / Claude 웹 …> · 방식: 웹 빌드(zip)
-상태: 설치 없이 저장소 zip으로 오프라인 화면을 만듭니다(인터넷 없는 내부망에서도 열림).
+환경: <ChatGPT 웹 / Claude 웹 …> · 방식: 등록한 스킬로 빌드
+상태: 스킬 등록 확인. 바로 사용할 수 있습니다(만든 화면은 인터넷 없는 내부망에서도 열림).
 디자인 가이드: https://simi-hc.github.io/nhimc-ui-core/guide/nhimc-design-guide.html
 다음: 만들 화면을 말해 주세요. 예: "이송업무 관리 화면 만들어줘."
 ```
+
+스킬이 등록돼 있지 않으면(Claude 웹은 스킬 목록에 `nhimc-worktool`, ChatGPT는 프로젝트 파일에 `nhimc-worktool.zip`이 있는지 봅니다) 화면을 만들지 않고 `먼저 스킬을 등록해 주세요.` 다음에 아래 등록 방법을 그대로 붙입니다.
+
+등록 방법(유료 플랜):
+- 스킬 zip: https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip (항상 최신 릴리스)
+- Claude 웹: 설정 → Capabilities(기능) → Skills에서 이 zip을 업로드합니다. 팀이면 조직 관리자가 팀 스킬로 올립니다. 옛 버전이 있으면 지우고 올립니다.
+- ChatGPT: 프로젝트를 만들어 프로젝트 파일에 이 zip을 올리고 그 프로젝트 안에서 대화합니다(여러 사람이 쓰면 맞춤 GPT의 지식 파일로 올립니다).
 
 이 환경에 코드 실행(샌드박스)이 없으면(무료 플랜 등) 위 대신 `이 환경에서는 NHIMC 화면을 만들 수 없습니다. 유료 플랜이나 Claude Code에서 다시 요청해 주세요.`라고만 보고합니다. 기본값은 Frame `top-left`, Theme `nhimc-default`입니다. 링크를 `main` 기준으로 만들어 달라는 요청이어도 디자인 가이드는 위 GitHub Pages 주소(항상 `main`)를 씁니다. 이 파일을 GitHub API로 받았다면 JSON의 `content`(base64)를 디코딩해 읽고, 다시 읽어 검증하려 하지 않습니다.
 
@@ -98,6 +105,7 @@ Frame은 그대로 복사되고, AI는 **메뉴 JSON**과 **Page(Content)** 두 
 - 표의 칸은 줄바꿈하지 않고 표가 `nhimc-scroll` 안에서 가로로 스크롤됩니다. 설명처럼 긴 글을 줄바꿈해야 하는 칸에만 `class="nhimc-wrap"`을 붙입니다.
 - 숫자 열은 `th`와 그 열의 모든 `td`에 `class="nhimc-num"`을 붙입니다(오른쪽 정렬, 자릿수 폭 일정). `style="text-align:right"`를 칸마다 쓰지 않습니다. 헤더 메뉴 위에 마우스를 올렸을 때의 넓은 강조 배경은 BLOG Frame이 알아서 그립니다.
 - 등록되지 않은 CSS 클래스는 쓰지 않습니다. 자주 틀리는 것: `card-head`→`nhimc-card-head`, `fields`→`nhimc-toolbar`, `actions`→`nhimc-actions`, `table-wrap`→`nhimc-scroll`, `title`→`nhimc-page-header`, `badge warning`·`badge secondary`→`badge warn`·`ok`·`bad`.
+- `data-nhimc-component`는 화면 모양에 영향이 없는 표시용 속성이라 빼도 됩니다. 붙일 때는 위 조각에 붙은 위치를 그대로 따르고, 등록된 이름만 씁니다(예: `PageHeader`, `ContentCard`, `SearchFilter`, `Toolbar`, `Button`, `Field`, `Input`, `Select`, `Table`, `Badge`, `Pagination`, `Stat`, `Alert`, `Empty`, `Tabs`, `Dialog`). 등록되지 않은 이름을 붙이면 빌더가 거부합니다.
 - **Frame이 알아서 하는 것은 직접 만들지 않습니다.** 카드가 나타나는 모션과 마우스를 올렸을 때의 효과, 본문을 240px 넘게 스크롤하면 오른쪽 아래에 나오는 ‘맨 위로’ 버튼, `nhimc-stat-value`의 숫자 올라가기, 다크 모드에서 톤다운되는 강조 카드 머리·주요 버튼, 넓어진 도움말 창입니다. 같은 기능을 `<style>`·`<script>`·`position:fixed`·`@keyframes`로 따로 만들지 않습니다. 시스템의 ‘모션 줄이기’ 설정이면 움직임은 모두 꺼집니다.
 - 태그(`badge`)나 아무 요소에 한 줄 설명을 달려면 `data-tip` 속성을 씁니다: `<span class="badge warn" data-tip="6년이 지난 장비입니다" data-nhimc-component="Badge">확인</span>`. 마우스를 올리면 말풍선으로 뜨고, 표 안에서도 잘리지 않습니다.
 
@@ -130,17 +138,15 @@ Content 작성 규칙(발표용):
 
 생성 순서: ① Frame 확인 ② Presentation Runtime 확인 ③ Layout Registry(`registry/layouts.json`) 확인 ④ Presentation Primitive 사용 ⑤ Content만 작성 ⑥ Safe Area 중앙 정렬 확인 ⑦ animation·navigation 보존 확인 ⑧ overflow 검사.
 
-## 웹 채팅: 저장소 zip으로 빌드해 오프라인 `index.html` 주기
+## 웹 채팅: 등록한 스킬로 빌드해 오프라인 `index.html` 주기
 
-웹 채팅(Claude 웹, ChatGPT 웹 등)은 **코드 실행(샌드박스)이 되는 유료 플랜**에서만 씁니다. 샌드박스에서 이 저장소의 빌더를 실행해 CSS·스크립트·폰트·아이콘이 모두 든 단일 `index.html`을 만들고 **다운로드 파일로 첨부**합니다. 이 파일은 외부 주소를 부르지 않아 인터넷이 없는 병원 내부망에서도 그대로 열립니다. AI가 파일 내용을 손으로 써서 붙이지 않고 반드시 빌더를 실행합니다.
+웹 채팅(Claude 웹, ChatGPT 웹 등)은 **코드 실행(샌드박스)이 되는 유료 플랜에서, 스킬을 등록한 뒤에만** 화면을 만듭니다. 샌드박스에서 등록된 스킬의 빌더를 실행해 CSS·스크립트·폰트·아이콘이 모두 든 단일 `index.html`을 만들고 **다운로드 파일로 첨부**합니다. 이 파일은 외부 주소를 부르지 않아 인터넷이 없는 병원 내부망에서도 그대로 열립니다. AI가 파일 내용을 손으로 써서 붙이지 않고 반드시 빌더를 실행합니다.
 
-사용자 프롬프트의 “이 파일만 읽고”, “git clone 금지”는 다른 안내 문서를 찾아 읽거나 저장소를 클론하지 말라는 뜻입니다. 아래 1단계처럼 빌드용 zip을 내려받거나 첨부받는 것은 이 문서가 정한 절차이며 클론이 아닙니다.
-
-1. **빌드 도구 준비.** 아래 중 되는 것 하나로 `<루트>`를 정합니다.
-   - 이 환경에 `nhimc-worktool` 스킬이 등록돼 있으면 그 스킬 폴더의 `resources/`가 `<루트>`입니다(인터넷 불필요).
-   - 샌드박스에서 인터넷이 되면 최신 `main`의 zip `https://github.com/SIMI-HC/nhimc-ui-core/archive/refs/heads/main.zip`을 임시 폴더에 받아 풉니다. `<루트>`는 풀린 `nhimc-ui-core-main/`입니다.
-   - 둘 다 안 되면 사용자에게 스킬 zip(`nhimc-worktool-<버전>.zip`, 배포 담당자가 나눠 준 파일)이나 저장소 zip을 첨부해 달라고 요청하고, 풀린 `nhimc-worktool/resources/`(저장소 zip이면 `nhimc-ui-core-<버전>/`)를 `<루트>`로 씁니다.
-   - 셋 다 안 되면(코드 실행이 없는 무료 플랜 등) 화면을 만들지 않고 `UNSUPPORTED`로 알립니다: “이 환경에서는 NHIMC 화면을 만들 수 없습니다. 유료 플랜이나 Claude Code에서 다시 요청해 주세요.” 손으로 쓴 HTML이나 외부 스크립트를 부르는 화면을 대신 만들지 않습니다.
+1. **빌드 도구 확인.** `<루트>`는 등록된 스킬의 `resources/`입니다.
+   - Claude 웹: 등록된 `nhimc-worktool` 스킬 폴더의 `resources/`.
+   - ChatGPT: 프로젝트 파일(또는 맞춤 GPT 지식 파일)의 `nhimc-worktool.zip`을 샌드박스의 임시 폴더에 풀고 `nhimc-worktool/resources/`.
+   - 스킬이 없거나 `resources/VERSION`이 이 문서 버전보다 낮으면 화면을 만들지 않고 “등록 방법(웹)”을 안내합니다. zip을 직접 내려받거나 대화에 첨부받아 우회하지 않습니다.
+   - 코드 실행이 없으면(무료 플랜 등) `UNSUPPORTED`로 알립니다: “이 환경에서는 NHIMC 화면을 만들 수 없습니다. 유료 플랜이나 Claude Code에서 다시 요청해 주세요.” 손으로 쓴 HTML이나 외부 스크립트를 부르는 화면을 대신 만들지 않습니다.
 2. **저작 원본 작성.** 저작 원본을 **임시 위치의 `source.html`로 저장합니다**(사용자 폴더에 두지 않습니다).
 
    ```html
@@ -155,6 +161,6 @@ Content 작성 규칙(발표용):
 
    화면이 둘 이상이면 화면마다 `<section data-screen-panel="메뉴id"><main data-nhimc-role="content">…</main></section>`로 감쌉니다(메뉴 항목과 개수·순서가 같게). 바깥에 `<main>` 하나를 두고 그 안에 화면을 모으지 않습니다. `<style>`, 외부 `<script src>`, 폰트, 아이콘, 로고, 자체 Frame은 넣지 않습니다. Frame은 `data-frame`, 테마는 `data-theme-color`, BLOG 스크롤은 `data-scroll-owner`로 정합니다. 메뉴 `icon`은 위 “등록된 아이콘” 목록의 이름만 씁니다.
 3. **빌드.** Chromium이 있으면 `python <루트>/scripts/build_verified_artifact.py --input <임시>/source.html --output <임시>/out/index.html`로 브라우저 검증까지 마칩니다. 없으면(대부분의 웹 샌드박스) `python <루트>/scripts/build_single_html.py --input <임시>/source.html --output <임시>/out/index.html`로 만들고 보고에 “브라우저 검증은 하지 못했습니다”를 한 줄 덧붙입니다. 빌더가 오류(등록되지 않은 클래스 등)를 내면 원본을 고쳐 다시 빌드합니다. 빌더는 파이썬 표준 라이브러리만 씁니다.
-4. **전달.** `index.html` 하나만 다운로드 파일로 첨부하고 “인터넷 없이(내부망에서도) 열립니다”를 알립니다. 원본·zip·임시 파일은 첨부하거나 언급하지 않습니다.
+4. **전달.** `index.html` 하나만 다운로드 파일로 첨부하고 “인터넷 없이(내부망에서도) 열립니다”를 알립니다. 원본과 임시 파일은 첨부하거나 언급하지 않습니다.
 
 예전 방식인 Web Runtime(`dist/nhimc-web.js`를 `<script src>`로 부르는 미리보기)은 더 이상 안내하지 않습니다. 인터넷이 막힌 내부망에서 열리지 않기 때문입니다. 이미 그 방식으로 만든 화면을 위해 파일만 유지합니다.
