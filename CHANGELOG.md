@@ -1,5 +1,13 @@
 # 변경 이력
 
+## [2.6.0] - 2026-12-02
+
+- **웹 채팅도 오프라인 `index.html`을 만듭니다. 내부망에서 열립니다.** 지금까지 웹 채팅은 Web Runtime(`cdn.jsdelivr.net/.../nhimc-web.js`)을 `<script src>`로 부르는 미리보기 HTML을 만들었는데, 인터넷이 막힌 병원 내부망에서는 이 스크립트와 폰트를 받지 못해 화면이 열리지 않았습니다. 이제 웹 채팅은 코드 실행(샌드박스)에서 저장소의 빌더를 실행해 CSS·스크립트·폰트·아이콘이 모두 든 단일 `index.html`을 다운로드 파일로 줍니다(외부 요청 없음). 빌드 도구는 ① 등록된 스킬의 `resources/`(인터넷 불필요) ② 샌드박스에 인터넷이 되면 릴리스 zip `archive/refs/tags/v<버전>.zip` ③ 사용자가 첨부한 스킬 zip 순으로 씁니다. 웹 샌드박스에 Chromium이 없으면 `build_single_html.py`로 만들고 브라우저 검증을 못 했다고 알립니다.
+- **무료 플랜(코드 실행 없음)은 지원하지 않습니다.** 그 경우 화면을 만들지 않고 `UNSUPPORTED`로 "유료 플랜이나 Claude Code에서 다시 요청해 주세요"라고 알립니다. `WEB_BOOTSTRAP`은 "설치 없이 웹 샌드박스에서 zip·스킬로 빌드"를 뜻하게 바꿨습니다.
+- **스킬 zip만으로 빌드됩니다.** 스킬 사본(`skills/nhimc-worktool/resources/`)에 빌더가 읽는 `src/` 폴더(`assets`, `frames`, `generated`, `layouts`, `presentation`)를 넣었습니다. 전에는 `src/`가 빠져 있어 스킬만 올린 환경에서 빌드가 실패했습니다. 스킬 폴더만 있는 환경에서 실제로 빌드해 확인했습니다.
+- **프롬프트 문구를 `이 파일을 읽고 NHIMC UI Core를 준비해줘. (git clone 금지)`로 바꿨습니다.** "이 파일만"을 글자 그대로 지킨 AI가 빌드용 zip 받기를 거부할 수 있어서입니다. 옛 문구로 와도 `bootstrap.md`가 "'이 파일만 읽고'·'git clone 금지'는 다른 안내 문서를 읽거나 클론하지 말라는 뜻이며, 빌드용 zip을 받는 것은 이 문서가 정한 절차로 클론이 아니다"라고 풀어 줍니다.
+- README, `bootstrap.md`, `SKILL.md`, 웹 채팅용 `NHIMC.md`(버전이 없어 최신 `main` zip을 씀), Design Guide에서 Web Runtime 안내를 뺐습니다. `dist/nhimc-web.js`는 이미 그 방식으로 만든 화면을 위해 그대로 배포합니다. 문서가 다시 Web Runtime을 안내하면 `test_version_references.py`가 실패합니다.
+
 ## [2.5.2] - 2026-10-08
 
 - **BLOG 헤더 메뉴에 마우스를 올리면 배경이 좌우로 12px씩 더 넓게 칠해집니다.** BLOG의 메뉴 버튼은 좌우 패딩이 없어서 호버 배경이 글자에 딱 붙었습니다. 장비 이용도 보고서 앱이 `box-shadow`로 좌우 12px씩 더 칠하던 방식을 정본으로 옮겼습니다(버튼의 크기·위치·밑줄은 그대로, 0.16초 동안 부드럽게). TOP은 버튼에 좌우 패딩이 있어 적용하지 않습니다. 현재 화면의 메뉴는 호버 효과를 받지 않습니다. BLOG 1.9.0.

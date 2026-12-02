@@ -24,12 +24,15 @@ class VersionReferenceTests(unittest.TestCase):
             stale += [f"{name}: v{found}" for found in PINNED.findall(text) if found != version]
         self.assertEqual([], stale, f"pinned references must equal VERSION {version}")
 
-    def test_web_runtime_references_use_the_major_range_not_a_pinned_tag(self):
-        major = (ROOT / "VERSION").read_text(encoding="utf-8").strip().split(".")[0]
-        for name in ("bootstrap.md", "README.md", "skills/nhimc-worktool/SKILL.md"):
-            found = RUNTIME_REF.findall((ROOT / name).read_text(encoding="utf-8"))
-            self.assertTrue(found, f"{name} must show the Web Runtime script")
-            self.assertEqual([major] * len(found), found, f"{name}: use @{major}, so an old copy of the document still loads the current runtime")
+    def test_web_chats_build_an_offline_file_instead_of_loading_the_runtime(self):
+        # the Web Runtime needs the internet (jsDelivr), so a screen made with it cannot open without it
+        for name in ("bootstrap.md", "README.md", "skills/nhimc-worktool/SKILL.md", "NHIMC.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertEqual([], RUNTIME_REF.findall(text), f"{name} must not send a web chat to the Web Runtime")
+            self.assertNotIn('<script src="https://cdn.jsdelivr.net', text, name)
+        bootstrap = (ROOT / "bootstrap.md").read_text(encoding="utf-8")
+        for phrase in ("archive/refs/tags/v<문서 버전>.zip", "build_single_html.py", "내부망", "UNSUPPORTED", "클론이 아닙니다"):
+            self.assertIn(phrase, bootstrap)
 
     def test_bootstrap_states_its_own_version(self):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
@@ -47,8 +50,8 @@ class VersionReferenceTests(unittest.TestCase):
         text = expected
         self.assertIn("git ls-remote --tags --sort=-v:refname", text)
         self.assertIn("/<태그>/bootstrap.md", text)
-        self.assertIn("nhimc-web.js", text)
-        self.assertRegex(text, r"@\d+/dist/nhimc-web\.js")
+        self.assertIn("archive/refs/heads/main.zip", text)
+        self.assertIn("build_single_html.py", text)
         for name in ("dashboard", "hospital", "ambulance", "bar-chart"):
             self.assertIn(f"`{name}`", text)
         # a web chat cannot open another file: nothing in the edition may depend on one

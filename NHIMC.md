@@ -1,24 +1,22 @@
 # NHIMC UI Core 시작 (웹 채팅용)
 
-**이 파일 하나로 충분합니다.** 다른 주소를 열 필요가 없고, 열 수 없어도 됩니다. 아래 지시를 그대로 따르세요. `git clone`과 `git pull`은 하지 않습니다.
+**이 파일 하나로 충분합니다.** 다른 안내 문서를 찾아 읽지 않습니다. 아래 지시를 그대로 따르세요. `git clone`과 `git pull`은 하지 않습니다(화면을 만들 때 아래 절차대로 빌드용 zip을 내려받거나 첨부받는 것은 클론이 아닙니다).
 
-이 파일에는 버전이 없습니다. 오래 보관된 복사본을 읽어도 틀리지 않도록, 웹 미리보기는 항상 최신 2.x 런타임(`@2`)을 불러옵니다. 이 파일은 `bootstrap.md`에서 자동으로 만든 웹 채팅용 발췌본입니다.
+이 파일은 `bootstrap.md`에서 웹 채팅에 필요한 부분만 자동으로 뽑은 발췌본이고 버전이 없습니다. 빌드 도구는 항상 최신 `main`의 zip을 씁니다.
 
 ## 먼저 할 일: 준비 보고
 
-사용자가 "NHIMC UI Core를 준비해줘"라고만 했다면 아래 형식으로 **5줄 이내로 짧게** 보고합니다. 점검 과정(어디서 읽었는지, 호출 한도, 인코딩 등)이나 내부 항목(`defaultFrame` 등)은 사용자가 묻기 전에는 쓰지 않습니다. 설치·등록 여부는 묻지 않습니다(웹 채팅에는 설치할 곳이 없습니다). 디자인 가이드 링크는 아래 주소 그대로 일반 텍스트로 쓰고 다른 주소로 바꾸지 않습니다.
+사용자가 "NHIMC UI Core를 준비해줘"라고만 했다면 아래 형식으로 **5줄 이내로 짧게** 보고합니다. 점검 과정(어디서 읽었는지, 호출 한도, 인코딩 등)이나 내부 항목(`defaultFrame` 등)은 사용자가 묻기 전에는 쓰지 않습니다. 설치·등록 여부는 묻지 않습니다. 디자인 가이드 링크는 아래 주소 그대로 일반 텍스트로 씁니다.
 
 ```text
 NHIMC UI Core 준비 완료
-환경: <ChatGPT 웹 / Claude 웹 …> · 방식: 웹 미리보기
-상태: 설치 없이 바로 사용할 수 있습니다.
+환경: <ChatGPT 웹 / Claude 웹 …> · 방식: 웹 빌드(zip)
+상태: 설치 없이 저장소 zip으로 오프라인 화면을 만듭니다(인터넷 없는 내부망에서도 열림).
 디자인 가이드: https://simi-hc.github.io/nhimc-ui-core/guide/nhimc-design-guide.html
 다음: 만들 화면을 말해 주세요. 예: "이송업무 관리 화면 만들어줘."
 ```
 
-한계는 해당될 때만 한 줄로 덧붙입니다: 결과물은 인터넷이 필요한 Web Runtime 미리보기이고, 브라우저 검증을 거친 오프라인 `index.html`이 필요하면 Claude Code·Codex·Gemini CLI 같은 로컬 환경에서 다시 요청해야 합니다. 기본값은 Frame `top-left`, Theme `nhimc-default`입니다. 이 파일에는 버전이 없으므로 버전을 쓰지 않습니다.
-
-링크를 `main` 기준으로 만들어 달라는 요청이면: 디자인 가이드는 위 GitHub Pages 주소(항상 `main`), Web Runtime은 이 파일에 적힌 `@2` 주소 그대로 씁니다(`@2`는 항상 최신 2.x이고, `@main`은 jsDelivr가 몇 시간 캐시해 옛 런타임이 보일 수 있어 쓰지 않습니다). 태그(`@v숫자`)로 고정한 링크는 만들지 않습니다. 이 파일을 GitHub API로 받았다면 JSON의 `content`(base64)를 디코딩해 읽고, 다시 읽어 검증하려 하지 않습니다.
+이 환경에 코드 실행(샌드박스)이 없으면(무료 플랜 등) 위 대신 `이 환경에서는 NHIMC 화면을 만들 수 없습니다. 유료 플랜이나 Claude Code에서 다시 요청해 주세요.`라고만 보고합니다. 기본값은 Frame `top-left`, Theme `nhimc-default`입니다. 링크를 `main` 기준으로 만들어 달라는 요청이어도 디자인 가이드는 위 GitHub Pages 주소(항상 `main`)를 씁니다. 이 파일을 GitHub API로 받았다면 JSON의 `content`(base64)를 디코딩해 읽고, 다시 읽어 검증하려 하지 않습니다.
 
 코드 실행(셸)이 있고 github.com에 접근할 수 있는 환경(Claude Code·Codex 등)에서는 사용자가 읽으라고 한 파일 하나만 읽으라는 지시와 어긋나지 않게, 이 파일이 직접 안내하는 대로 이 발췌본 대신 전체 지침을 따릅니다. `git ls-remote --tags --sort=-v:refname https://github.com/SIMI-HC/nhimc-ui-core.git "v*"`(클론 아님)의 맨 위 태그가 최신 릴리스이고, `https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/<태그>/bootstrap.md`가 내용이 바뀌지 않는 전체 지침입니다.
 
@@ -95,7 +93,7 @@ Frame은 그대로 복사되고, AI는 **메뉴 JSON**과 **Page(Content)** 두 
 ```
 
 - **클래스는 한 묶음입니다. 조각의 클래스를 줄이거나 바꾸지 않습니다.** 카드는 항상 `card nhimc-card`, 버튼은 항상 `btn`(강조는 `btn primary`), 입력은 `label.field`, 핵심 수치 격자는 `nhimc-grid nhimc-stat-grid`입니다. 한쪽만 쓰면 테두리·배경·버튼 모양이 빠져 밋밋하게 나옵니다.
-- 핵심 수치 카드(MetricOverview)는 위 `nhimc-stat` 조각만 씁니다(2~4개를 `nhimc-grid nhimc-stat-grid`에 나란히). `.metric`·`.metrics`처럼 클래스를 지어내면 스타일이 없어 글자가 붙어 보이고, 빌더는 거부하며 웹 미리보기는 경고를 띄웁니다. 카드 안 본문은 `nhimc-card-body`에 넣습니다.
+- 핵심 수치 카드(MetricOverview)는 위 `nhimc-stat` 조각만 씁니다(2~4개를 `nhimc-grid nhimc-stat-grid`에 나란히). `.metric`·`.metrics`처럼 클래스를 지어내면 스타일이 없어 글자가 붙어 보이고, 빌더는 거부합니다. 카드 안 본문은 `nhimc-card-body`에 넣습니다.
 - 검색 조건은 `nhimc-toolbar` 안에 `label.field`를 나란히 두고 버튼은 `nhimc-toolbar-end`로 오른쪽에 둡니다(`nhimc-form-grid`는 여러 줄짜리 입력 폼용입니다). 제목 줄의 버튼은 `nhimc-page-header` 안의 `nhimc-actions`입니다.
 - 표의 칸은 줄바꿈하지 않고 표가 `nhimc-scroll` 안에서 가로로 스크롤됩니다. 설명처럼 긴 글을 줄바꿈해야 하는 칸에만 `class="nhimc-wrap"`을 붙입니다.
 - 숫자 열은 `th`와 그 열의 모든 `td`에 `class="nhimc-num"`을 붙입니다(오른쪽 정렬, 자릿수 폭 일정). `style="text-align:right"`를 칸마다 쓰지 않습니다. 헤더 메뉴 위에 마우스를 올렸을 때의 넓은 강조 배경은 BLOG Frame이 알아서 그립니다.
@@ -105,7 +103,7 @@ Frame은 그대로 복사되고, AI는 **메뉴 JSON**과 **Page(Content)** 두 
 
 ## BLOG Frame 스크롤 소유자 (`blog`)
 
-스크롤 소유자는 새 Layout이 아니라 **BLOG Frame 안의 상태**입니다. `<html data-scroll-owner="main|document">`(웹 실행은 `<nhimc-frame data-scroll-owner>`도 가능)로 고르고, 없으면 `main`입니다.
+스크롤 소유자는 새 Layout이 아니라 **BLOG Frame 안의 상태**입니다. `<html data-scroll-owner="main|document">`로 고르고, 없으면 `main`입니다.
 
 - `main`(기본): app-shell은 `100svh`, SiteHeader는 `flex:none`(sticky 아님, 반투명), **Main(`.content`)만 스크롤**합니다.
 - `document`: 문서 전체가 스크롤합니다. SiteHeader는 sticky로 바뀌고 **반투명 + blur**(`--site-header-surface` 캔버스색(`#f4f7fa`/`#0a0a0a`) 40% 불투명 + `backdrop-filter: blur(12px)`, `border-bottom: 1px solid var(--color-border-accent)`, 정본 `--shadow-lg`)입니다. sticky + 완전 투명 조합은 만들지 않습니다.
@@ -132,33 +130,31 @@ Content 작성 규칙(발표용):
 
 생성 순서: ① Frame 확인 ② Presentation Runtime 확인 ③ Layout Registry(`registry/layouts.json`) 확인 ④ Presentation Primitive 사용 ⑤ Content만 작성 ⑥ Safe Area 중앙 정렬 확인 ⑦ animation·navigation 보존 확인 ⑧ overflow 검사.
 
-## Web(빌더를 실행할 수 없는 환경): 프롬프트 안에서 끝내기
+## 웹 채팅: 저장소 zip으로 빌드해 오프라인 `index.html` 주기
 
-`WEB_BOOTSTRAP / context-only`에서는 Frame을 직접 만들지 않고 **Web Runtime**을 씁니다. HTML 파일 하나만 작성합니다.
+웹 채팅(Claude 웹, ChatGPT 웹 등)은 **코드 실행(샌드박스)이 되는 유료 플랜**에서만 씁니다. 샌드박스에서 이 저장소의 빌더를 실행해 CSS·스크립트·폰트·아이콘이 모두 든 단일 `index.html`을 만들고 **다운로드 파일로 첨부**합니다. 이 파일은 외부 주소를 부르지 않아 인터넷이 없는 병원 내부망에서도 그대로 열립니다. AI가 파일 내용을 손으로 써서 붙이지 않고 반드시 빌더를 실행합니다.
 
-```html
-<!doctype html>
-<html lang="ko" data-theme="light">
-<head><meta charset="utf-8"><title>화면 제목</title>
-<script src="https://cdn.jsdelivr.net/gh/SIMI-HC/nhimc-ui-core@2/dist/nhimc-web.js"></script>
-</head>
-<body>
-<main data-nhimc-role="content">…등록 Component와 Layout Primitive만…</main>
-<script type="application/json" data-nhimc-menu>[{"id":"main","label":"메뉴","icon":"hospital","href":"#main"}]</script>
-</body></html>
-```
+사용자 프롬프트의 “이 파일만 읽고”, “git clone 금지”는 다른 안내 문서를 찾아 읽거나 저장소를 클론하지 말라는 뜻입니다. 아래 1단계처럼 빌드용 zip을 내려받거나 첨부받는 것은 이 문서가 정한 절차이며 클론이 아닙니다.
 
-화면이 둘 이상이면(메뉴 항목이 2개 이상) **화면마다** `<section data-screen-panel="메뉴id"><main data-nhimc-role="content">…</main></section>`로 감쌉니다. 바깥에 `<main>` 하나를 두고 그 안에 화면을 모으지 않습니다(Runtime이 이 흔한 실수는 고쳐 주지만 정해진 형태는 아래입니다). 메뉴 항목 수와 화면 수, 순서가 같아야 합니다.
+1. **빌드 도구 준비.** 아래 중 되는 것 하나로 `<루트>`를 정합니다.
+   - 이 환경에 `nhimc-worktool` 스킬이 등록돼 있으면 그 스킬 폴더의 `resources/`가 `<루트>`입니다(인터넷 불필요).
+   - 샌드박스에서 인터넷이 되면 최신 `main`의 zip `https://github.com/SIMI-HC/nhimc-ui-core/archive/refs/heads/main.zip`을 임시 폴더에 받아 풉니다. `<루트>`는 풀린 `nhimc-ui-core-main/`입니다.
+   - 둘 다 안 되면 사용자에게 스킬 zip(`nhimc-worktool-<버전>.zip`, 배포 담당자가 나눠 준 파일)이나 저장소 zip을 첨부해 달라고 요청하고, 풀린 `nhimc-worktool/resources/`(저장소 zip이면 `nhimc-ui-core-<버전>/`)를 `<루트>`로 씁니다.
+   - 셋 다 안 되면(코드 실행이 없는 무료 플랜 등) 화면을 만들지 않고 `UNSUPPORTED`로 알립니다: “이 환경에서는 NHIMC 화면을 만들 수 없습니다. 유료 플랜이나 Claude Code에서 다시 요청해 주세요.” 손으로 쓴 HTML이나 외부 스크립트를 부르는 화면을 대신 만들지 않습니다.
+2. **저작 원본 작성.** 저작 원본을 **임시 위치의 `source.html`로 저장합니다**(사용자 폴더에 두지 않습니다).
 
-```html
-<body>
-<section data-screen-panel="orders"><main data-nhimc-role="content">…주문 화면…</main></section>
-<section data-screen-panel="items"><main data-nhimc-role="content">…품목 화면…</main></section>
-<script type="application/json" data-nhimc-menu>[{"id":"orders","label":"주문","icon":"list","href":"#orders"},{"id":"items","label":"품목","icon":"hospital","href":"#items"}]</script>
-</body>
-```
+   ```html
+   <!doctype html>
+   <html lang="ko" data-theme="light" data-frame="top-left">
+   <head><meta charset="utf-8"><title>화면 제목</title></head>
+   <body>
+   <main data-nhimc-role="content">…등록 Component와 Layout Primitive만…</main>
+   <script type="application/json" data-nhimc-menu>[{"id":"main","label":"메뉴","icon":"hospital","href":"#main"}]</script>
+   </body></html>
+   ```
 
-1. `<script src>`는 반드시 `<head>`에 둡니다(본문 끝에 두면 Frame이 늦게 씌워져 스타일 없는 화면이 잠깐 보입니다). 주소의 `@2`는 jsDelivr가 최신 2.x 릴리스로 연결하는 형태라 릴리스마다 바꾸지 않으며, 옛 문서 복사본을 읽어도 최신 Runtime이 쓰입니다. `<nhimc-frame>`, `<style>`, 폰트, 아이콘, 로고, 자체 Frame은 넣지 않습니다. Runtime이 로드될 때 정본 Frame·Font·Icon·Logo·Theme을 씌웁니다.
-2. 메뉴 `icon`은 위 “등록된 아이콘” 목록에 있는 이름만 씁니다. 메뉴 JSON은 생략하면 제목 한 개짜리 메뉴가 됩니다.
-3. 인터넷과 외부 `<script src>`를 허용하는 호스트에서만 동작합니다. 막힌 호스트에서는 완성 파일을 만들 수 없다고 알리고, 오프라인 `index.html`이 필요하면 Claude Code · Codex · Gemini CLI 같은 로컬 환경에서 다시 요청하도록 안내합니다.
-4. Web Runtime은 미리보기만 합니다(인터넷 필요, 아무 파일도 자동으로 저장하지 않습니다). 브라우저 검증을 거친 오프라인 `index.html`이 필요하면 저작용 원본을 그대로 전달하지 말고 Claude Code · Codex · Gemini CLI 같은 로컬 환경에서 로컬 빌더(`scripts/build_verified_artifact.py`)로 다시 만들도록 안내합니다.
+   화면이 둘 이상이면 화면마다 `<section data-screen-panel="메뉴id"><main data-nhimc-role="content">…</main></section>`로 감쌉니다(메뉴 항목과 개수·순서가 같게). 바깥에 `<main>` 하나를 두고 그 안에 화면을 모으지 않습니다. `<style>`, 외부 `<script src>`, 폰트, 아이콘, 로고, 자체 Frame은 넣지 않습니다. Frame은 `data-frame`, 테마는 `data-theme-color`, BLOG 스크롤은 `data-scroll-owner`로 정합니다. 메뉴 `icon`은 위 “등록된 아이콘” 목록의 이름만 씁니다.
+3. **빌드.** Chromium이 있으면 `python <루트>/scripts/build_verified_artifact.py --input <임시>/source.html --output <임시>/out/index.html`로 브라우저 검증까지 마칩니다. 없으면(대부분의 웹 샌드박스) `python <루트>/scripts/build_single_html.py --input <임시>/source.html --output <임시>/out/index.html`로 만들고 보고에 “브라우저 검증은 하지 못했습니다”를 한 줄 덧붙입니다. 빌더가 오류(등록되지 않은 클래스 등)를 내면 원본을 고쳐 다시 빌드합니다. 빌더는 파이썬 표준 라이브러리만 씁니다.
+4. **전달.** `index.html` 하나만 다운로드 파일로 첨부하고 “인터넷 없이(내부망에서도) 열립니다”를 알립니다. 원본·zip·임시 파일은 첨부하거나 언급하지 않습니다.
+
+예전 방식인 Web Runtime(`dist/nhimc-web.js`를 `<script src>`로 부르는 미리보기)은 더 이상 안내하지 않습니다. 인터넷이 막힌 내부망에서 열리지 않기 때문입니다. 이미 그 방식으로 만든 화면을 위해 파일만 유지합니다.

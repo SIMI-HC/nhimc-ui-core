@@ -21,29 +21,27 @@ SECTIONS = (
     "## 자주 쓰는 Page 조각",
     "## BLOG Frame 스크롤 소유자",
     "## PRESENTATION Frame",
-    "## Web(빌더를 실행할 수 없는 환경)",
+    "## 웹 채팅: 저장소 zip으로 빌드",
 )
 HEADER = """# NHIMC UI Core 시작 (웹 채팅용)
 
-**이 파일 하나로 충분합니다.** 다른 주소를 열 필요가 없고, 열 수 없어도 됩니다. 아래 지시를 그대로 따르세요. `git clone`과 `git pull`은 하지 않습니다.
+**이 파일 하나로 충분합니다.** 다른 안내 문서를 찾아 읽지 않습니다. 아래 지시를 그대로 따르세요. `git clone`과 `git pull`은 하지 않습니다(화면을 만들 때 아래 절차대로 빌드용 zip을 내려받거나 첨부받는 것은 클론이 아닙니다).
 
-이 파일에는 버전이 없습니다. 오래 보관된 복사본을 읽어도 틀리지 않도록, 웹 미리보기는 항상 최신 2.x 런타임(`@2`)을 불러옵니다. 이 파일은 `bootstrap.md`에서 자동으로 만든 웹 채팅용 발췌본입니다.
+이 파일은 `bootstrap.md`에서 웹 채팅에 필요한 부분만 자동으로 뽑은 발췌본이고 버전이 없습니다. 빌드 도구는 항상 최신 `main`의 zip을 씁니다.
 
 ## 먼저 할 일: 준비 보고
 
-사용자가 "NHIMC UI Core를 준비해줘"라고만 했다면 아래 형식으로 **5줄 이내로 짧게** 보고합니다. 점검 과정(어디서 읽었는지, 호출 한도, 인코딩 등)이나 내부 항목(`defaultFrame` 등)은 사용자가 묻기 전에는 쓰지 않습니다. 설치·등록 여부는 묻지 않습니다(웹 채팅에는 설치할 곳이 없습니다). 디자인 가이드 링크는 아래 주소 그대로 일반 텍스트로 쓰고 다른 주소로 바꾸지 않습니다.
+사용자가 "NHIMC UI Core를 준비해줘"라고만 했다면 아래 형식으로 **5줄 이내로 짧게** 보고합니다. 점검 과정(어디서 읽었는지, 호출 한도, 인코딩 등)이나 내부 항목(`defaultFrame` 등)은 사용자가 묻기 전에는 쓰지 않습니다. 설치·등록 여부는 묻지 않습니다. 디자인 가이드 링크는 아래 주소 그대로 일반 텍스트로 씁니다.
 
 ```text
 NHIMC UI Core 준비 완료
-환경: <ChatGPT 웹 / Claude 웹 …> · 방식: 웹 미리보기
-상태: 설치 없이 바로 사용할 수 있습니다.
+환경: <ChatGPT 웹 / Claude 웹 …> · 방식: 웹 빌드(zip)
+상태: 설치 없이 저장소 zip으로 오프라인 화면을 만듭니다(인터넷 없는 내부망에서도 열림).
 디자인 가이드: https://simi-hc.github.io/nhimc-ui-core/guide/nhimc-design-guide.html
 다음: 만들 화면을 말해 주세요. 예: "이송업무 관리 화면 만들어줘."
 ```
 
-한계는 해당될 때만 한 줄로 덧붙입니다: 결과물은 인터넷이 필요한 Web Runtime 미리보기이고, 브라우저 검증을 거친 오프라인 `index.html`이 필요하면 Claude Code·Codex·Gemini CLI 같은 로컬 환경에서 다시 요청해야 합니다. 기본값은 Frame `top-left`, Theme `nhimc-default`입니다. 이 파일에는 버전이 없으므로 버전을 쓰지 않습니다.
-
-링크를 `main` 기준으로 만들어 달라는 요청이면: 디자인 가이드는 위 GitHub Pages 주소(항상 `main`), Web Runtime은 이 파일에 적힌 `@2` 주소 그대로 씁니다(`@2`는 항상 최신 2.x이고, `@main`은 jsDelivr가 몇 시간 캐시해 옛 런타임이 보일 수 있어 쓰지 않습니다). 태그(`@v숫자`)로 고정한 링크는 만들지 않습니다. 이 파일을 GitHub API로 받았다면 JSON의 `content`(base64)를 디코딩해 읽고, 다시 읽어 검증하려 하지 않습니다.
+이 환경에 코드 실행(샌드박스)이 없으면(무료 플랜 등) 위 대신 `이 환경에서는 NHIMC 화면을 만들 수 없습니다. 유료 플랜이나 Claude Code에서 다시 요청해 주세요.`라고만 보고합니다. 기본값은 Frame `top-left`, Theme `nhimc-default`입니다. 링크를 `main` 기준으로 만들어 달라는 요청이어도 디자인 가이드는 위 GitHub Pages 주소(항상 `main`)를 씁니다. 이 파일을 GitHub API로 받았다면 JSON의 `content`(base64)를 디코딩해 읽고, 다시 읽어 검증하려 하지 않습니다.
 
 코드 실행(셸)이 있고 github.com에 접근할 수 있는 환경(Claude Code·Codex 등)에서는 사용자가 읽으라고 한 파일 하나만 읽으라는 지시와 어긋나지 않게, 이 파일이 직접 안내하는 대로 이 발췌본 대신 전체 지침을 따릅니다. `git ls-remote --tags --sort=-v:refname https://github.com/SIMI-HC/nhimc-ui-core.git "v*"`(클론 아님)의 맨 위 태그가 최신 릴리스이고, `https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/<태그>/bootstrap.md`가 내용이 바뀌지 않는 전체 지침입니다.
 """
@@ -67,6 +65,10 @@ def render(root: Path = ROOT) -> str:
         "그 사실을 사용자에게 알리고 목록에서 가장 가까운 것을 씁니다(웹에서는 아이콘을 추가할 수 없습니다).",
         body,
     )
+    # no version here: the build zip is the latest main
+    body = body.replace("이 문서 버전의 릴리스 zip `https://github.com/SIMI-HC/nhimc-ui-core/archive/refs/tags/v<문서 버전>.zip`",
+                        "최신 `main`의 zip `https://github.com/SIMI-HC/nhimc-ui-core/archive/refs/heads/main.zip`")
+    body = body.replace("`nhimc-ui-core-<문서 버전>/`", "`nhimc-ui-core-main/`")
     return HEADER + "\n" + body
 
 

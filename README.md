@@ -6,17 +6,17 @@ NHIMC UI Core는 국민건강보험 일산병원 업무 화면을 정본 Frame, 
 
 | 항목 | 값 | 확인 위치 |
 | --- | --- | --- |
-| 프로젝트(NHIMC UI Core) | `2.5.2` | `VERSION`, `registry/project.json` |
+| 프로젝트(NHIMC UI Core) | `2.6.0` | `VERSION`, `registry/project.json` |
 | Frame | `1.4.0` (left, left-blank), `1.5.0` (top, top-left), `1.1.0` (left-dual), `1.2.1` (presentation, presentation-vertical), `1.9.0` (blog) | `registry/frames.json` |
 | 플러그인 · 스킬 이름 | `nhimc-worktool` | `plugin.json`, `skills/nhimc-worktool/SKILL.md` |
 | 벤더 스냅샷 | 커밋 `08c45402eece` | `vendor/nhimc-design/upstream.json` |
-| Web Runtime | `@2`(최신 2.x) | `dist/nhimc-web.js` |
+| 웹 채팅 | 저장소 zip으로 빌드(유료 플랜, 코드 실행 필요) | `bootstrap.md` “웹 채팅” 절 |
 | 완료 파일 매니페스트 | `schemaVersion 4` | `index.html`의 `nhimc-completion-manifest` |
 
 - 버전은 Semantic Versioning을 따릅니다. PATCH는 계약을 깨지 않는 수정, MINOR는 하위호환 기능(Frame·Theme·Component·플랫폼 추가), MAJOR는 Frame·Component·Token·Branding·Bootstrap 계약의 Breaking Change입니다.
 - Frame 버전은 프로젝트 버전과 따로 올라갑니다. 같은 Frame 버전은 같은 Frame 소스와 자산을 뜻합니다.
 - 같은 이름의 스킬이 이미 설치되어 있으면 저장소 `VERSION`이 더 새로울 때만 갱신됩니다.
-- 변경 내용은 [CHANGELOG.md](CHANGELOG.md)에 있습니다. Web Runtime 주소는 `@2`(메이저 범위)라서 릴리스마다 고치지 않습니다. `release_tag.py`가 릴리스 때 jsDelivr 캐시를 갱신합니다.
+- 변경 내용은 [CHANGELOG.md](CHANGELOG.md)에 있습니다. `release_tag.py`가 릴리스 때 jsDelivr 캐시를 갱신합니다.
 
 ## 사용법
 
@@ -24,7 +24,7 @@ NHIMC UI Core는 국민건강보험 일산병원 업무 화면을 정본 Frame, 
 
 ```text
 https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/main/bootstrap.md
-이 파일만 읽고 NHIMC UI Core를 준비해줘. (git clone 금지)
+이 파일을 읽고 NHIMC UI Core를 준비해줘. (git clone 금지)
 ```
 
 준비가 끝나면 자연어로 화면을 요청합니다.
@@ -43,15 +43,11 @@ https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/main/bootstrap.md
 
 Frame은 고정이고 메뉴와 Page는 AI가 업무 요구에 맞춰 정합니다. 메뉴 JSON(`data-nhimc-menu`)에 항목을 넣고, 항목마다 `<section data-screen-panel="메뉴id"><main data-nhimc-role="content">…</main></section>` Page를 등록 Component로 채웁니다. 메뉴를 바꿔도 Frame 소스는 수정하지 않습니다.
 
-### 웹 AI(ChatGPT Web 등)에서 쓰는 방법
+### 웹 AI(유료 플랜)에서 쓰는 방법
 
-웹 AI는 빌더를 실행할 수 없으므로 **Web Runtime**으로 프롬프트 안에서 끝냅니다. AI가 만드는 HTML은 Content(`main[data-nhimc-role="content"]`)와 `<head>`에 넣는 다음 한 줄뿐입니다.
+웹 채팅은 **코드 실행(샌드박스)이 되는 유료 플랜**에서 씁니다. AI가 샌드박스에서 이 저장소의 빌더를 실행해 CSS·스크립트·폰트·아이콘이 모두 든 단일 `index.html`을 다운로드 파일로 줍니다. 외부 주소를 부르지 않으므로 인터넷이 없는 내부망에서도 열립니다. 빌드 도구는 등록된 스킬(`skills/nhimc-worktool/resources/`, 인터넷 불필요), 샌드박스가 받은 릴리스 zip, 사용자가 첨부한 스킬 zip 중 되는 것을 씁니다. 코드 실행이 없는 무료 플랜은 지원하지 않습니다.
 
-```html
-<script src="https://cdn.jsdelivr.net/gh/SIMI-HC/nhimc-ui-core@2/dist/nhimc-web.js"></script>
-```
-
-Runtime이 로드될 때 정본 Frame·Font·Icon·Logo·Theme을 씌웁니다. 인터넷과 외부 스크립트를 허용하는 곳에서 열어야 하며, 미리보기일 뿐 오프라인 검증된 `index.html`은 아니고 아무 파일도 자동으로 저장하지 않습니다. 브라우저 검증까지 거친, 외부 링크 없는 오프라인 파일이 필요하면 Claude Code · Codex · Gemini CLI 같은 로컬 환경에서 요청하세요(코드 실행으로 `build_verified_artifact.py`를 돌립니다). `dist/nhimc-web.js`는 `python scripts/build_web_runtime.py`로만 생성합니다.
+예전 방식인 Web Runtime(`dist/nhimc-web.js`를 `<script src>`로 부르는 미리보기)은 인터넷이 막힌 내부망에서 열리지 않아 더 이상 안내하지 않습니다. 이미 그 방식으로 만든 화면을 위해 파일만 유지하며 `python scripts/build_web_runtime.py`로 생성합니다.
 
 ## 일관성이 유지되는 이유
 
@@ -69,8 +65,8 @@ AI가 Frame을 복제하거나 CSS를 새로 그리지 않습니다. Core가 고
 ## 환경 상태
 
 - `READY`: 빌더를 실제 호출하고 검증된 파일 다운로드까지 시험한 상태입니다.
-- `WEB_BOOTSTRAP`: 저장소 내용을 현재 대화에서만 읽는 `context-only` 상태입니다.
-- `UNSUPPORTED`: 저장소 또는 공통 Skill을 읽을 수 없는 상태입니다.
+- `WEB_BOOTSTRAP`: 설치 없이 웹 채팅의 코드 실행(샌드박스)에서 저장소 zip이나 스킬로 오프라인 `index.html`을 빌드하는 상태입니다(브라우저 검증은 없을 수 있음).
+- `UNSUPPORTED`: 코드 실행이 없거나(무료 플랜 등) 빌드 도구를 구할 수 없어 화면을 만들 수 없는 상태입니다.
 
 ChatGPT Web은 저장소 URL을 읽었다는 이유만으로 `READY`가 아닙니다. callable Builder Bridge가 연결되고 실제 다운로드 시험까지 통과해야 `READY`입니다. 그렇지 않으면 `WEB_BOOTSTRAP / context-only`라고 알리고, 저작용 원본을 완성 파일로 첨부하면 안 됩니다.
 
@@ -108,7 +104,7 @@ python scripts/verify_all.py --quick
 python scripts/verify_all.py
 python scripts/release_tag.py
 python scripts/verify_release.py
-python scripts/build_release.py release/nhimc-ui-core-2.5.2.zip
+python scripts/build_release.py release/nhimc-ui-core-2.6.0.zip
 ```
 
 첫 명령은 빌드, 정확한 브라우저 검증, 영수증 대조, `index.html` 전달을 한 번에 수행합니다. `scripts/build_single_html.py`는 내부 합성기이며 사용자의 기본 흐름이 아닙니다.

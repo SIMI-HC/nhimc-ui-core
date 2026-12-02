@@ -54,7 +54,7 @@ class DesignGuideTests(unittest.TestCase):
         self.assertLess(header.index('class="brand"'), header.index('id="viewNav"'))
         self.assertLess(header.index('id="viewNav"'), header.index('id="themeToggle"'))
         self.assertIn("https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/main/bootstrap.md", html)
-        self.assertIn("이 파일만 읽고 NHIMC UI Core를 준비해줘. (git clone 금지)", html)
+        self.assertIn("이 파일을 읽고 NHIMC UI Core를 준비해줘. (git clone 금지)", html)
         self.assertNotIn("NHIMC Worktool 스킬로", html)
         self.assertIn("frame: ${builderState.frame", html)
         self.assertIn("theme: ${builderState.theme", html)

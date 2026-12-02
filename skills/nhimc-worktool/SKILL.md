@@ -87,7 +87,7 @@ Frame은 그대로 복사되고, AI는 **메뉴 JSON**과 **Page(Content)** 두 
 ```
 
 - **클래스는 한 묶음입니다. 조각의 클래스를 줄이거나 바꾸지 않습니다.** 카드는 항상 `card nhimc-card`, 버튼은 항상 `btn`(강조는 `btn primary`), 입력은 `label.field`, 핵심 수치 격자는 `nhimc-grid nhimc-stat-grid`입니다. 한쪽만 쓰면 테두리·배경·버튼 모양이 빠져 밋밋하게 나옵니다.
-- 핵심 수치 카드(MetricOverview)는 위 `nhimc-stat` 조각만 씁니다(2~4개를 `nhimc-grid nhimc-stat-grid`에 나란히). `.metric`·`.metrics`처럼 클래스를 지어내면 스타일이 없어 글자가 붙어 보이고, 빌더는 거부하며 웹 미리보기는 경고를 띄웁니다. 카드 안 본문은 `nhimc-card-body`에 넣습니다.
+- 핵심 수치 카드(MetricOverview)는 위 `nhimc-stat` 조각만 씁니다(2~4개를 `nhimc-grid nhimc-stat-grid`에 나란히). `.metric`·`.metrics`처럼 클래스를 지어내면 스타일이 없어 글자가 붙어 보이고, 빌더는 거부합니다. 카드 안 본문은 `nhimc-card-body`에 넣습니다.
 - 검색 조건은 `nhimc-toolbar` 안에 `label.field`를 나란히 두고 버튼은 `nhimc-toolbar-end`로 오른쪽에 둡니다(`nhimc-form-grid`는 여러 줄짜리 입력 폼용입니다). 제목 줄의 버튼은 `nhimc-page-header` 안의 `nhimc-actions`입니다.
 - 표의 칸은 줄바꿈하지 않고 표가 `nhimc-scroll` 안에서 가로로 스크롤됩니다. 설명처럼 긴 글을 줄바꿈해야 하는 칸에만 `class="nhimc-wrap"`을 붙입니다.
 - 숫자 열은 `th`와 그 열의 모든 `td`에 `class="nhimc-num"`을 붙입니다(오른쪽 정렬, 자릿수 폭 일정). `style="text-align:right"`를 칸마다 쓰지 않습니다. 헤더 메뉴 위에 마우스를 올렸을 때의 넓은 강조 배경은 BLOG Frame이 알아서 그립니다.
@@ -103,7 +103,7 @@ Frame은 그대로 복사되고, AI는 **메뉴 JSON**과 **Page(Content)** 두 
 
 `bootstrap.md`의 “준비 절차”(9단계)를 순서대로 따릅니다: ① raw `bootstrap.md` 읽기 ② 원격 버전 확인(`git ls-remote` 최신 태그, 클론 아님) ③ 설치된 `nhimc-worktool` 검색 ④ 설치본이 있으면 버전과 필수 리소스(`registry/`, `scripts/`, `guide/`, `skills/`, `vendor/`, `VERSION`) 검증 — 리소스가 빠지면 클론으로 대체하지 않고 그 설치본을 후보에서 제외 ⑤ (웹 채팅이면 묻지 않고 바로 `WEB_BOOTSTRAP`) 미등록이거나 불완전하면 공식 등록 가능 여부를 확인하고 **클론을 고려하기 전에 먼저** 사용자에게 등록 여부를 묻기(사용자 컴퓨터의 CLI 환경만) ⑥ 승인 시 공식 경로로 설치·업데이트(Claude Code: `claude plugin marketplace add/update` + `claude plugin install/update`; 클론으로 대신하지 않음) ⑦ 새 설치 경로를 `<루트>`로 재확정하고 리소스 재검증 — 여전히 불완전하면 “설치 패키지가 불완전하다”고 보고하고 `WEB_BOOTSTRAP`으로 폴백(작업 폴더 클론 없음) ⑧ 처음 준비했거나 버전이 갱신됐으면 `<루트>/guide/nhimc-design-guide.html`(스킬 전용 설치는 `<루트>/resources/guide/`)로 Design Guide를 반드시 표출 ⑨ 최신 확인 결과·스킬/플러그인 상태·Design Guide 상태를 보고합니다.
 
-**정상 절차에서는 `git clone`/`git pull`을 실행하지 않습니다.** 유일한 예외는 공식 등록이 불가능하거나 거절됐고 로컬 셸에서 실제 검증된 `index.html`이 필요한 경우이며, 이때도 사용자 작업 폴더가 아니라 `source.html`과 같은 **임시/scratch 경로**에만 clone합니다(`bootstrap.md`의 “웹에서 URL 없는 완성 HTML을 다운로드 파일로 주기” 참고).
+**정상 절차에서는 `git clone`/`git pull`을 실행하지 않습니다.** 빌드 도구가 필요한데 설치본이 없으면 클론하지 않고 **임시/scratch 경로**에 릴리스 zip을 받습니다(`bootstrap.md`의 “웹 채팅: 저장소 zip으로 빌드” 참고).
 
 ## BLOG Frame 스크롤 소유자 (`blog`)
 
@@ -124,13 +124,9 @@ Frame은 그대로 복사되고, AI는 **메뉴 JSON**과 **Page(Content)** 두 
 - 준비가 끝나면 `guide/nhimc-design-guide.html`을 열어 줍니다. 못 열면 `디자인 가이드: <전체 주소 .html까지, 한 줄, 코드 블록 없이>` 형식의 클릭 링크로 전달합니다(주소는 `bootstrap.md` 참고). 절차는 `bootstrap.md`의 “준비 완료 후: Design Guide 열기”를 따릅니다.
 - 요청에 `frame:` / `theme:` / `requirements:` 줄이 있으면 각각 `<html data-frame>` / `<html data-theme-color>` / 화면 요구사항으로 반영합니다. `(미선택 - AI 추천)`이면 업무에 맞춰 고릅니다. 단 AI 추천은 `left`/`left-blank`를 고르지 않고 `top-left`(=DEFAULT Frame)·`top` 중에서 고르며(애매하면 `top-left`), 소식·콘텐츠형 화면이면 `blog`도 가능합니다. `left-dual`(아이콘 레일+하위 메뉴 패널을 둔 2단계 메뉴용 LEFT)도 후보지만 가장 후순위입니다 — 메뉴가 2단계이고 하위 화면이 많아 `top-left`·`top`으로 담기 어려울 때만 고릅니다. 이 규칙은 `rules/layout.md`의 자동 선택 순서(마지막 폴백 LEFT, blog 제외)보다 우선합니다(vendor 파일은 그대로 두므로 여기서 덮어씁니다), `presentation`/`presentation-vertical`은 PPT·발표·슬라이드용일 때만 고릅니다. `frame:` 줄이 없을 때도 같고(`left`로 고정하지 않음), `theme:` 줄이 없으면 `nhimc-default`를 씁니다.
 
-## 웹에서도 코드 실행이 되면 완성 파일을 첨부
+## 웹 채팅: 저장소 zip으로 빌드 (유료 플랜)
 
-웹 AI라도 코드 실행과 GitHub 접근이 되면 저장소를 받아 `scripts/build_verified_artifact.py`(Chromium이 없으면 `scripts/build_single_html.py`, 검증 못 했다고 알림)로 URL 없는 단일 `index.html`을 만들어 다운로드 파일로 첨부합니다. 파일 내용을 손으로 써서 붙이지 않습니다. 코드 실행이 안 되면 아래 Web Runtime을 씁니다. 절차는 `bootstrap.md`의 “웹에서 URL 없는 완성 HTML을 다운로드 파일로 주기”를 따릅니다.
-
-## Web(context-only)에서는 Web Runtime 사용
-
-빌더를 실행할 수 없으면 `<main data-nhimc-role="content">…</main>`, 선택적 메뉴 JSON, 그리고 `<head>`에 넣은 `<script src="https://cdn.jsdelivr.net/gh/SIMI-HC/nhimc-ui-core@2/dist/nhimc-web.js"></script>` 한 줄로 HTML 하나를 완성합니다(본문 끝에 두면 스타일 없는 화면이 잠깐 보입니다). Runtime이 정본 Frame·Font·Icon·Logo를 씌우므로 `<nhimc-frame>`, 폰트, 아이콘, CSS를 직접 넣지 않습니다. 인터넷과 외부 스크립트가 막힌 호스트에서는 완성 파일을 만들 수 없다고 알리고 로컬 환경(Claude Code · Codex · Gemini CLI)에서 다시 요청하도록 안내합니다. Web Runtime은 미리보기만 하며 아무 파일도 자동으로 저장하지 않으므로, 브라우저 검증을 거친 외부 링크 없는 `index.html`이 필요하면 로컬 환경에서 빌더로 다시 만들도록 안내하세요.
+웹 채팅은 코드 실행(샌드박스)이 되는 유료 플랜에서만 지원합니다. 빌드 도구는 ① 등록된 이 스킬의 `resources/`(인터넷 불필요) ② 샌드박스에 인터넷이 되면 릴리스 zip `https://github.com/SIMI-HC/nhimc-ui-core/archive/refs/tags/v<버전>.zip` ③ 사용자가 첨부한 스킬 zip·저장소 zip 중 되는 것을 씁니다. `scripts/build_verified_artifact.py`(Chromium이 없으면 `scripts/build_single_html.py`, 검증 못 했다고 알림)로 단일 `index.html`을 만들어 다운로드 파일로 첨부합니다. 이 파일은 외부 주소를 부르지 않아 인터넷 없는 내부망에서도 열립니다. 파일 내용을 손으로 써서 붙이지 않고, 외부 `<script src>`(옛 Web Runtime)로 화면을 만들지 않습니다. 셋 다 안 되면(무료 플랜 등) `UNSUPPORTED`로 알리고 유료 플랜이나 Claude Code에서 다시 요청하도록 안내합니다. 절차는 `bootstrap.md`의 “웹 채팅: 저장소 zip으로 빌드”을 따릅니다.
 
 ## Self-check (완료 전 5개 계약)
 

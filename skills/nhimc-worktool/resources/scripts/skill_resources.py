@@ -5,7 +5,11 @@ from pathlib import Path
 from scripts.common import Finding, sha256_file
 
 MIRROR_ROOT = Path("skills/nhimc-worktool/resources")
-SOURCE_DIRS = (Path("registry"), Path("scripts"), Path("guide"), Path("vendor"))
+# src/ subfolders the offline builder reads, so an uploaded or attached skill builds on its own (no src/guide, src/web)
+SOURCE_DIRS = (
+    Path("registry"), Path("scripts"), Path("guide"), Path("vendor"),
+    Path("src/assets"), Path("src/frames"), Path("src/generated"), Path("src/layouts"), Path("src/presentation"),
+)
 SOURCE_FILES = (Path("VERSION"),)
 EXCLUDED_DIR_NAMES = {"__pycache__"}
 EXCLUDED_SUFFIXES = {".pyc"}
