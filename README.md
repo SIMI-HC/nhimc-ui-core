@@ -6,7 +6,7 @@ NHIMC UI Core는 국민건강보험 일산병원 업무 화면을 정본 Frame, 
 
 | 항목 | 값 | 확인 위치 |
 | --- | --- | --- |
-| 프로젝트(NHIMC UI Core) | `2.6.1` | `VERSION`, `registry/project.json` |
+| 프로젝트(NHIMC UI Core) | `2.6.2` | `VERSION`, `registry/project.json` |
 | Frame | `1.4.0` (left, left-blank), `1.5.0` (top, top-left), `1.1.0` (left-dual), `1.2.1` (presentation, presentation-vertical), `1.9.0` (blog) | `registry/frames.json` |
 | 플러그인 · 스킬 이름 | `nhimc-worktool` | `plugin.json`, `skills/nhimc-worktool/SKILL.md` |
 | 벤더 스냅샷 | 커밋 `08c45402eece` | `vendor/nhimc-design/upstream.json` |
@@ -24,6 +24,13 @@ NHIMC UI Core는 국민건강보험 일산병원 업무 화면을 정본 Frame, 
 
 ```text
 https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/main/bootstrap.md
+이 파일을 읽고 NHIMC UI Core를 준비해줘. (git clone 금지)
+```
+
+AI 서비스가 위 주소의 옛 복사본을 주면(준비 보고에 낮은 버전, Web Runtime·미리보기 이야기가 나옴) 버전이 고정된 아래 주소를 쓰세요. 새 버전이 나오면 주소 자체가 바뀌므로 옛 복사본에 갇히지 않습니다. 이 주소의 버전은 릴리스마다 `scripts/bump_version.py`가 최신으로 바꿉니다.
+
+```text
+https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/v2.6.2/bootstrap.md
 이 파일을 읽고 NHIMC UI Core를 준비해줘. (git clone 금지)
 ```
 
@@ -110,12 +117,14 @@ python scripts/verify_all.py --quick
 python scripts/verify_all.py
 python scripts/release_tag.py
 python scripts/verify_release.py
-python scripts/build_release.py release/nhimc-ui-core-2.6.1.zip
+python scripts/build_release.py release/nhimc-ui-core-2.6.2.zip
 ```
 
 첫 명령은 빌드, 정확한 브라우저 검증, 영수증 대조, `index.html` 전달을 한 번에 수행합니다. `scripts/build_single_html.py`는 내부 합성기이며 사용자의 기본 흐름이 아닙니다.
 
 검증은 목적별로 한 단계만 실행합니다. 개발 중에는 브라우저 의존 테스트와 대규모 화면 행렬을 제외한 `python scripts/verify_all.py --quick`, 일반 변경의 최종 인계 전에는 전체 `python scripts/verify_all.py`, 공개 릴리스 판단에는 전체 검증을 내부에 포함한 `python scripts/verify_release.py`를 사용합니다. `verify_release.py` 직전에 `verify_all.py`를 따로 실행하지 않습니다. 각 게이트는 단계별 및 전체 소요 시간을 출력합니다.
+
+버전은 `python scripts/bump_version.py <새 버전>`으로 올립니다. 매니페스트·레지스트리·README(버전 표와 버전 고정 프롬프트 주소)·`bootstrap.md` 등 버전이 적힌 파일을 한 번에 바꾸고, 빠진 파일이 있으면 멈춥니다. CHANGELOG 항목은 직접 쓰고, 생성 파일(런타임·Design Guide·`NHIMC.md`·스킬 사본)은 다시 생성합니다.
 
 `VERSION`을 올린 커밋을 푸시한 뒤에는 반드시 `python scripts/release_tag.py`로 `v<VERSION>` 태그를 만들어 `origin`에 푸시하세요. bootstrap.md와 Design Guide가 안내하는 jsdelivr 링크는 이 태그가 있어야 동작하며, `scripts/verify_release.py`는 이제 태그가 없으면 `RELEASE BLOCKED: release tag`로 막습니다.
 

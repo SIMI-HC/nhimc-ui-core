@@ -1,5 +1,10 @@
 # 변경 이력
 
+## [2.6.2] - 2026-12-02
+
+- **README 사용법에 버전 고정 프롬프트를 넣었습니다.** `https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/v<버전>/bootstrap.md` + "이 파일을 읽고 NHIMC UI Core를 준비해줘. (git clone 금지)". 웹 AI 서비스가 `main` 주소의 옛 복사본을 줄 때 씁니다. 새 버전이 나오면 주소 자체가 바뀌므로 옛 복사본에 갇히지 않습니다.
+- **버전 올리기를 스크립트로 만들었습니다(`scripts/bump_version.py <새 버전>`).** 버전이 적힌 17개 파일(매니페스트, 레지스트리, README의 버전 표와 버전 고정 프롬프트 주소, `bootstrap.md`, 쉬운 가이드 등)을 한 번에 바꾸고, 그중 하나라도 현재 버전을 담고 있지 않으면 멈춥니다. 목록에 빠진 파일이 생기면 `test_bump_version.py`가 실패하고, 문서 안의 버전 고정 주소가 VERSION과 다르면 기존 `test_version_references.py`가 실패하므로 README의 주소는 항상 최신 버전입니다.
+
 ## [2.6.1] - 2026-12-02
 
 - **웹 채팅은 스킬을 등록한 뒤에만 화면을 만듭니다.** 등록 전에는 화면을 만들지 않고 `먼저 스킬을 등록해 주세요.`와 등록 방법을 안내합니다. Claude 웹은 설정 → Skills에, ChatGPT는 프로젝트 파일(또는 맞춤 GPT 지식 파일)에 스킬 zip을 등록합니다. AI가 zip을 직접 받거나 대화에 첨부받아 우회하던 경로(2.6.0)는 뺐습니다. 등록한 스킬의 `resources/VERSION`이 문서 버전보다 낮으면 다시 등록하라고 안내합니다.
