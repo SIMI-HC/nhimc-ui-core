@@ -25,10 +25,10 @@ class ContractTests(unittest.TestCase):
         self.assertIn("dist/nhimc-web.js", readme)  # kept for screens made with it; no longer the web path
 
     def test_project_and_frame_contracts_are_version_3(self):
-        self.assertEqual("2.6.3", (ROOT / "VERSION").read_text(encoding="utf-8").strip())
+        self.assertEqual("2.6.4", (ROOT / "VERSION").read_text(encoding="utf-8").strip())
         project = json.loads((ROOT / "registry/project.json").read_text(encoding="utf-8"))
         frames = json.loads((ROOT / "registry/frames.json").read_text(encoding="utf-8"))["frames"]
-        self.assertEqual("2.6.3", project["projectVersion"])
+        self.assertEqual("2.6.4", project["projectVersion"])
         self.assertEqual(8, len(frames))
         self.assertEqual({"1.1.0", "1.2.1", "1.4.0", "1.5.0", "1.9.0"}, {frame["version"] for frame in frames})
 

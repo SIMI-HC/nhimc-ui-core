@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "projectVersion": "2.6.3",
+  "projectVersion": "2.6.4",
   "implementation": "src/layouts/primitives.css",
   "primitives": [
     {

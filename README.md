@@ -6,7 +6,7 @@ NHIMC UI Core는 국민건강보험 일산병원 업무 화면을 정본 Frame, 
 
 | 항목 | 값 | 확인 위치 |
 | --- | --- | --- |
-| 프로젝트(NHIMC UI Core) | `2.6.3` | `VERSION`, `registry/project.json` |
+| 프로젝트(NHIMC UI Core) | `2.6.4` | `VERSION`, `registry/project.json` |
 | Frame | `1.4.0` (left, left-blank), `1.5.0` (top, top-left), `1.1.0` (left-dual), `1.2.1` (presentation, presentation-vertical), `1.9.0` (blog) | `registry/frames.json` |
 | 플러그인 · 스킬 이름 | `nhimc-worktool` | `plugin.json`, `skills/nhimc-worktool/SKILL.md` |
 | 벤더 스냅샷 | 커밋 `08c45402eece` | `vendor/nhimc-design/upstream.json` |
@@ -30,7 +30,7 @@ https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/main/bootstrap.md
 AI 서비스가 위 주소의 옛 복사본을 주면(준비 보고에 낮은 버전, Web Runtime·미리보기 이야기가 나옴) 버전이 고정된 아래 주소를 쓰세요. 새 버전이 나오면 주소 자체가 바뀌므로 옛 복사본에 갇히지 않습니다. 이 주소의 버전은 릴리스마다 `scripts/bump_version.py`가 최신으로 바꿉니다.
 
 ```text
-https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/v2.6.3/bootstrap.md
+https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/v2.6.4/bootstrap.md
 이 파일을 읽고 NHIMC UI Core를 준비해줘. (git clone 금지)
 ```
 
@@ -60,7 +60,7 @@ Frame은 고정이고 메뉴와 Page는 AI가 업무 요구에 맞춰 정합니�
    - ChatGPT: 프로젝트를 만들어 프로젝트 파일에 zip을 올리고 그 프로젝트 안에서 대화합니다(여러 사람이 쓰면 맞춤 GPT의 지식 파일).
 3. 위 프롬프트로 준비한 뒤 화면을 요청합니다. AI가 샌드박스에서 스킬의 빌더를 실행해 CSS·스크립트·폰트·아이콘이 모두 든 단일 `index.html`을 다운로드 파일로 줍니다. 외부 주소를 부르지 않으므로 인터넷이 없는 내부망에서도 열립니다.
 
-등록하지 않았어도 받을 수 있는 환경이면 AI가 준비 단계에서 샌드박스 임시 폴더에 그 버전을 자동으로 받아 **스킬 저장 카드**를 띄웁니다. “저장”을 한 번 누르면 등록이 끝나고, 이번 대화에서도 바로 화면을 만들어 줍니다(Claude 웹에 저장 카드 기능이 없으면 zip을 첨부해 줍니다. 받는 방법은 릴리스 zip, 막히면 `git fetch`로 태그 하나만 받기. 클론이 아니며 사용자 PC·작업 폴더에는 아무것도 받지 않습니다). ChatGPT는 샌드박스에 인터넷이 없는 경우가 많아 등록(또는 대화에 zip 첨부)이 필요합니다.
+등록하지 않았어도 받을 수 있는 환경이면 AI가 준비 단계에서 샌드박스 임시 폴더에 그 버전을 자동으로 받아 **스킬 저장 카드**를 띄웁니다. “저장”을 한 번 누르면 등록이 끝나고, 이번 대화에서도 바로 화면을 만들어 줍니다(Claude 웹에 저장 카드 기능이 없으면 zip을 첨부해 줍니다. 받는 방법은 릴리스 zip, 막히면 `git fetch`로 태그 하나만 받기. 클론이 아니며 사용자 PC·작업 폴더에는 아무것도 받지 않습니다). ChatGPT는 샌드박스에 인터넷이 없는 경우가 많아 등록(또는 대화에 zip 첨부)이 필요합니다. Claude 웹은 설정 → 기능에서 “파일 생성 및 편집”이 켜져 있어야 하고, 자동으로 받으려면 “파일 생성 중 인터넷 사용”도 켜야 합니다(켜지 않으면 zip을 한 번 받아 Skills에 올리면 됩니다).
 
 코드 실행이 없는 무료 플랜은 지원하지 않습니다. 예전 방식인 Web Runtime(`dist/nhimc-web.js`를 `<script src>`로 부르는 미리보기)은 인터넷이 막힌 내부망에서 열리지 않아 더 이상 안내하지 않습니다. 이미 그 방식으로 만든 화면을 위해 파일만 유지하며 `python scripts/build_web_runtime.py`로 생성합니다. 스킬 zip은 릴리스마다 `python scripts/release_tag.py`가 만들어 GitHub Release에 올립니다.
 
@@ -119,7 +119,7 @@ python scripts/verify_all.py --quick
 python scripts/verify_all.py
 python scripts/release_tag.py
 python scripts/verify_release.py
-python scripts/build_release.py release/nhimc-ui-core-2.6.3.zip
+python scripts/build_release.py release/nhimc-ui-core-2.6.4.zip
 ```
 
 첫 명령은 빌드, 정확한 브라우저 검증, 영수증 대조, `index.html` 전달을 한 번에 수행합니다. `scripts/build_single_html.py`는 내부 합성기이며 사용자의 기본 흐름이 아닙니다.

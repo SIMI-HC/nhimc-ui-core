@@ -31,7 +31,7 @@ class VersionReferenceTests(unittest.TestCase):
             self.assertEqual([], RUNTIME_REF.findall(text), f"{name} must not send a web chat to the Web Runtime")
             self.assertNotIn('<script src="https://cdn.jsdelivr.net', text, name)
         bootstrap = (ROOT / "bootstrap.md").read_text(encoding="utf-8")
-        for phrase in ("https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip", "build_single_html.py", "내부망", "UNSUPPORTED", "git fetch -q --depth 1", "tag v<문서 버전>", "클론이 아닙니다", "준비 단계에서 바로 스킬 저장 카드를 띄웁니다"):
+        for phrase in ("https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip", "build_single_html.py", "내부망", "UNSUPPORTED", "git fetch -q --depth 1", "tag v<문서 버전>", "클론이 아닙니다", "준비 단계에서 바로 스킬 저장 카드를 띄웁니다", "**판정 순서.**", "“파일 생성 및 편집”", "“파일 생성 중 인터넷 사용”"):
             self.assertIn(phrase, bootstrap)
 
     def test_bootstrap_states_its_own_version(self):
@@ -53,6 +53,8 @@ class VersionReferenceTests(unittest.TestCase):
         self.assertIn("https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip", text)
         self.assertIn("git fetch -q --depth 1 https://github.com/SIMI-HC/nhimc-ui-core.git main", text)
         self.assertIn("스킬 저장 카드", text)
+        self.assertIn("**판정 순서.**", text)
+        self.assertIn("“파일 생성 중 인터넷 사용”", text)
         self.assertIn("build_single_html.py", text)
         for name in ("dashboard", "hospital", "ambulance", "bar-chart"):
             self.assertIn(f"`{name}`", text)

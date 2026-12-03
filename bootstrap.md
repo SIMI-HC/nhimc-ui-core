@@ -1,6 +1,6 @@
 # NHIMC UI Core 시작
 
-**문서 버전: 2.6.3** — 이 문서가 곧 저장소의 버전입니다(릴리스마다 함께 올라갑니다). 사용자 프롬프트는 이 문서의 raw 주소(`https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/main/bootstrap.md`)를 가리킵니다. `NHIMC.md`(같은 내용의 옛 주소 `START.md`)는 웹 채팅이 한 번에 읽도록 이 문서에서 필요한 부분만 뽑은 웹 채팅용 발췌본이라(`scripts/build_start_md.py`가 만듭니다) 버전이 없고, 이 문서의 편집본이 아닙니다.
+**문서 버전: 2.6.4** — 이 문서가 곧 저장소의 버전입니다(릴리스마다 함께 올라갑니다). 사용자 프롬프트는 이 문서의 raw 주소(`https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/main/bootstrap.md`)를 가리킵니다. `NHIMC.md`(같은 내용의 옛 주소 `START.md`)는 웹 채팅이 한 번에 읽도록 이 문서에서 필요한 부분만 뽑은 웹 채팅용 발췌본이라(`scripts/build_start_md.py`가 만듭니다) 버전이 없고, 이 문서의 편집본이 아닙니다.
 
 **먼저 지킬 규칙**
 - 이 문서를 읽으려고 `git clone`/`git pull`을 하지 않습니다. 로컬에 사본이 있어도 raw URL로 다시 읽습니다.
@@ -36,11 +36,12 @@ https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/main/bootstrap.md
 
 **필수 리소스**: 어떤 설치 경로든 `<루트>`로 쓰려면 `registry/`, `scripts/`, `guide/`, `skills/`, `vendor/`, `VERSION` 6가지가 모두 있어야 합니다. 전체 저장소를 설치하는 플러그인 경로는 이 6가지가 저장소 루트에 그대로 있습니다. Codex의 “스킬만 업로드” 같은 경량 경로는 `skills/nhimc-worktool/`만 설치될 수 있으므로, 그 경우 나머지 5가지는 `skills/nhimc-worktool/resources/`(레포에 미리 미러링되어 있음) 아래에서 찾습니다.
 
-**웹 채팅은 스킬이 있으면 그것을 쓰고, 없으면 준비 단계에서 바로 받아 스킬 저장 카드를 띄웁니다.** claude.ai, ChatGPT 같은 웹 채팅에서는 사용자 컴퓨터에 설치 명령을 실행하지 않습니다(샌드박스는 사용자의 컴퓨터가 아닙니다). Claude 웹은 이 대화에서 쓸 수 있는 스킬 목록에 `nhimc-worktool`이 있는지, ChatGPT는 프로젝트 파일(또는 맞춤 GPT 지식 파일)에 `nhimc-worktool.zip`이 있는지 봅니다. 없거나 `resources/VERSION`이 이 문서 버전보다 낮으면 화면 요청을 기다리지 말고 **준비 단계에서** “웹 채팅: 스킬로 빌드” 1단계대로 샌드박스에 받아, 사용자가 한 번만 누르면 등록되도록 스킬 저장 카드를 띄웁니다. 계정 설정은 AI가 바꿀 수 없으므로 “저장”은 사용자가 누릅니다. 코드 실행(샌드박스)이 없는 무료 플랜 등은 지원하지 않습니다(`UNSUPPORTED`).
+**웹 채팅은 스킬이 있으면 그것을 쓰고, 없으면 준비 단계에서 바로 받아 스킬 저장 카드를 띄웁니다.** claude.ai, ChatGPT 같은 웹 채팅에서는 사용자 컴퓨터에 설치 명령을 실행하지 않습니다(샌드박스는 사용자의 컴퓨터가 아닙니다). Claude 웹은 이 대화에서 쓸 수 있는 스킬 목록에 `nhimc-worktool`이 있는지, ChatGPT는 프로젝트 파일(또는 맞춤 GPT 지식 파일)에 `nhimc-worktool.zip`이 있는지 봅니다. 없거나 `resources/VERSION`이 이 문서 버전보다 낮으면 화면 요청을 기다리지 말고 **준비 단계에서** “웹 채팅: 스킬로 빌드” 1단계대로 샌드박스에 받아, 사용자가 한 번만 누르면 등록되도록 스킬 저장 카드를 띄웁니다. 계정 설정은 AI가 바꿀 수 없으므로 “저장”은 사용자가 누릅니다. 이 판단은 “웹 채팅: 스킬로 빌드” 절의 판정표대로 실제로 해 보고 정하며, 표의 문구를 그대로 씁니다.
 
 등록 방법(웹, 유료 플랜):
 - 스킬 zip: https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip (항상 최신 릴리스)
 - Claude 웹: 설정 → Capabilities(기능) → Skills에서 이 zip을 업로드합니다. 팀이면 조직 관리자가 팀 스킬로 올립니다. 옛 버전이 있으면 지우고 올립니다.
+- Claude 웹 설정(설정 → 기능): “파일 생성 및 편집”이 켜져 있어야 스킬과 빌드가 동작합니다. “파일 생성 중 인터넷 사용”을 켜면 등록하지 않아도 AI가 자동으로 받아 저장 카드를 띄웁니다(온라인 접속의 보안 위험은 사용자가 판단합니다).
 - ChatGPT: 프로젝트를 만들어 프로젝트 파일에 이 zip을 올리고 그 프로젝트 안에서 대화합니다(여러 사람이 쓰면 맞춤 GPT의 지식 파일로 올립니다).
 
 1. **raw `bootstrap.md` 읽기.** `https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/main/bootstrap.md`를 읽습니다(클론 아님). 지금 읽고 있는 이 문서가 그 결과입니다.
@@ -68,7 +69,7 @@ https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/main/bootstrap.md
    - 설치본이 최신(Claude Code 플러그인, Codex 플러그인·스킬 등): `이미 최신입니다. 바로 사용할 수 있습니다.` 이번에 올렸으면 `갱신함(<이전> → <현재>). 바로 사용할 수 있습니다.`
    - 설치본이 옛 버전: 먼저 “업데이트할지” 묻습니다. Claude Code는 `claude plugin marketplace update nhimc-worktool-marketplace` 다음 `claude plugin update nhimc-worktool@nhimc-worktool-marketplace` 두 줄을 안내합니다.
    - 미설치: 등록할지 먼저 묻고, Claude Code는 `claude plugin marketplace add SIMI-HC/nhimc-ui-core` 다음 `claude plugin install nhimc-worktool@nhimc-worktool-marketplace` 두 줄을 안내합니다. Codex 등 다른 환경은 그 환경의 플러그인·스킬 등록 방법을 안내하고 명령을 지어내지 않습니다.
-   - 웹 채팅: 등록된 스킬을 썼으면 `스킬 등록 확인. 바로 사용할 수 있습니다(만든 화면은 인터넷 없는 내부망에서도 열림).` 스킬이 없어 받았으면 저장 카드를 띄우고 `스킬을 받아 저장 카드를 띄웠습니다. “저장”을 누르면 등록이 끝나고, 이번 대화에서도 바로 사용할 수 있습니다.` 저장 카드 기능이 없는 환경이면 `스킬을 받아 준비했습니다. 이번 대화에서 바로 사용할 수 있습니다.`라고 쓰고 받은 스킬 zip을 첨부한 뒤 위 “등록 방법(웹)”을 붙입니다. 받기도 실패하면 `빌드 도구를 받지 못했습니다.` 다음 줄들에 위 “등록 방법(웹)”을 붙이고, zip을 첨부해 주면 그것으로 저장 카드를 띄우겠다고 알립니다(이 안내들은 5줄 제한에 넣지 않습니다). 코드 실행이 없는 무료 플랜 등은 `이 환경에서는 NHIMC 화면을 만들 수 없습니다. 유료 플랜이나 Claude Code에서 다시 요청해 주세요.`
+   - 웹 채팅: 상태 줄은 “웹 채팅: 스킬로 빌드” 절의 판정표 문구를 그대로 씁니다(판정표의 안내 문구는 5줄 제한에 넣지 않습니다).
    - `Design Guide`(열었음/링크 전달/생략: 이미 최신): 열었으면 `디자인 가이드: 열었음`, 못 열었거나 웹이면 위 링크를 전달합니다. 링크는 위 주소 그대로 쓰고 `@main` 같은 다른 주소로 바꾸지 않습니다.
 
 ## 준비 완료 후: Design Guide 열기
@@ -84,7 +85,7 @@ https://raw.githubusercontent.com/SIMI-HC/nhimc-ui-core/main/bootstrap.md
 
    링크 형식 규칙: `디자인 가이드: ` 뒤에 전체 주소를 한 줄로 씁니다. 주소 안에 공백이나 줄바꿈을 넣지 않고, 끝의 `.html`을 빼지 않으며, 답변에서는 코드 블록이나 백틱으로 감싸지 않고 그대로 클릭되는 일반 텍스트로 둡니다(위 상자는 예시입니다).
 
-   이 주소는 GitHub Pages가 `main`의 최신 가이드를 보여 주므로 버전 숫자를 맞출 필요가 없습니다. 링크를 열 수 없는 환경이면 `https://cdn.jsdelivr.net/gh/SIMI-HC/nhimc-ui-core@v2.6.3/guide/nhimc-design-guide.html` 는 텍스트로 제공되므로 소스가 보이는 것이 정상이며, 이 경우 그 내용을 `nhimc-design-guide.html`로 저장해서 열도록 안내합니다. 파일을 첨부·저장할 수 있는 환경이면 `guide/nhimc-design-guide.html`을 그대로 첨부합니다.
+   이 주소는 GitHub Pages가 `main`의 최신 가이드를 보여 주므로 버전 숫자를 맞출 필요가 없습니다. 링크를 열 수 없는 환경이면 `https://cdn.jsdelivr.net/gh/SIMI-HC/nhimc-ui-core@v2.6.4/guide/nhimc-design-guide.html` 는 텍스트로 제공되므로 소스가 보이는 것이 정상이며, 이 경우 그 내용을 `nhimc-design-guide.html`로 저장해서 열도록 안내합니다. 파일을 첨부·저장할 수 있는 환경이면 `guide/nhimc-design-guide.html`을 그대로 첨부합니다.
 3. 실제로 열었을 때만 “열었다”고 말하고, 못 열었으면 “다운로드 파일로 전달했다”고 정확히 말합니다.
 
 ## PRESENTATION Frame (`presentation`, `presentation-vertical`) — 공통 계약
@@ -239,6 +240,15 @@ Frame은 그대로 복사되고, AI는 **메뉴 JSON**과 **Page(Content)** 두 
 
 웹 채팅(Claude 웹, ChatGPT 웹 등)은 **코드 실행(샌드박스)이 되는 유료 플랜**에서 화면을 만듭니다. 샌드박스에서 스킬(등록된 것, 없으면 자동으로 받은 것)의 빌더를 실행해 CSS·스크립트·폰트·아이콘이 모두 든 단일 `index.html`을 만들고 **다운로드 파일로 첨부**합니다. 이 파일은 외부 주소를 부르지 않아 인터넷이 없는 병원 내부망에서도 그대로 열립니다. AI가 파일 내용을 손으로 써서 붙이지 않고 반드시 빌더를 실행합니다.
 
+**판정 순서.** 대화마다 같은 결과가 나오도록 이 순서와 문구를 그대로 씁니다. 짐작으로 정하지 말고 **실제로 실행해 보고** 정합니다.
+
+| 순서 | 확인(실제로 실행) | 되면 | 안 되면 사용자에게 보여 줄 문구 |
+|---|---|---|---|
+| 1 | 스킬 목록(ChatGPT는 프로젝트 파일)에 `nhimc-worktool`이 있고 `resources/VERSION`이 이 문서 버전 이상인가 | 그 스킬을 쓰고 `스킬 등록 확인. 바로 사용할 수 있습니다(만든 화면은 인터넷 없는 내부망에서도 열림).` | 2로 |
+| 2 | 샌드박스에서 `python3 -c "print(1)"`이 실행되는가 | 3으로 | `이 대화에서는 코드를 실행할 수 없어 화면을 만들 수 없습니다. 설정 → 기능에서 “파일 생성 및 편집”을 켜고 새 대화에서 다시 요청해 주세요. (설정에 이 항목이 없으면 이 플랜에서는 쓸 수 없습니다.)` 후 멈춤 |
+| 3 | 아래 1단계의 릴리스 zip 받기, 안 되면 `git fetch` 받기가 되는가 | 받은 폴더로 저장 카드를 띄우고 `스킬을 받아 저장 카드를 띄웠습니다. “저장”을 누르면 등록이 끝나고, 이번 대화에서도 바로 사용할 수 있습니다.` (저장 카드 기능이 없으면 받은 zip을 첨부하고 `스킬을 받아 준비했습니다. 이번 대화에서 바로 사용할 수 있습니다.`) | `인터넷이 막혀 스킬을 받지 못했습니다. 둘 중 하나를 해 주세요. ① 아래 zip을 받아 이 대화에 첨부하면 바로 저장 카드를 띄웁니다. ② 설정 → 기능 → “파일 생성 중 인터넷 사용”을 켜고 새 대화에서 다시 요청하면 자동으로 받습니다.` 다음 줄에 `https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip` 후 멈춤 |
+| - | 사용자가 zip을 첨부함 | 3의 “되면”과 같이 저장 카드 | - |
+
 1. **빌드 도구 준비.** 아래 순서로 처음 되는 것의 `resources/`를 `<루트>`로 씁니다.
    - **등록된 스킬**: Claude 웹은 `nhimc-worktool` 스킬 폴더, ChatGPT는 프로젝트 파일의 `nhimc-worktool.zip`을 임시 폴더에 푼 `nhimc-worktool/`. 단 `resources/VERSION`이 이 문서 버전보다 낮으면 아래로 내려가 새로 받습니다.
    - **릴리스 zip**: 샌드박스에서 `https://github.com/SIMI-HC/nhimc-ui-core/releases/download/v<문서 버전>/nhimc-worktool.zip`을 임시 폴더에 받아 풉니다.
@@ -251,7 +261,7 @@ Frame은 그대로 복사되고, AI는 **메뉴 JSON**과 **Page(Content)** 두 
      ```
 
      사용자 PC·작업 폴더를 건드리지 않고 대화가 끝나면 사라지므로 프롬프트의 “git clone 금지”와 충돌하지 않습니다.
-   - 셋 다 안 되면 사용자에게 스킬 zip(https://github.com/SIMI-HC/nhimc-ui-core/releases/latest/download/nhimc-worktool.zip)을 받아 첨부해 달라고 요청합니다. 코드 실행이 없으면(무료 플랜 등) `UNSUPPORTED`로 알립니다: “이 환경에서는 NHIMC 화면을 만들 수 없습니다. 유료 플랜이나 Claude Code에서 다시 요청해 주세요.” 손으로 쓴 HTML이나 외부 스크립트를 부르는 화면을 대신 만들지 않습니다.
+   - 셋 다 안 되면 판정표의 문구로 안내하고 멈춥니다. 손으로 쓴 HTML이나 외부 스크립트를 부르는 화면을 대신 만들지 않습니다.
 
    받았다면(사용자가 zip을 첨부한 경우 포함) **준비 단계에서 바로 스킬 저장 카드를 띄웁니다.** 이 환경이 대화에서 스킬을 만들어 계정에 저장하게 하는 기능을 주면, 받은 `nhimc-worktool` 폴더(맨 위에 `SKILL.md`)를 그 기능에 그대로 넘겨 저장 카드를 보여 주고 “저장을 누르면 등록이 끝납니다”라고 알립니다. 그런 기능이 없으면 받은 폴더를 `nhimc-worktool.zip`(맨 위 폴더 `nhimc-worktool/`)으로 묶어 첨부하고 “등록 방법(웹)”을 안내합니다. 저장을 누르지 않아도 이번 대화의 화면은 받은 빌더로 만듭니다.
 2. **저작 원본 작성.** 저작 원본을 **임시 위치의 `source.html`로 저장합니다**(사용자 폴더에 두지 않습니다).
